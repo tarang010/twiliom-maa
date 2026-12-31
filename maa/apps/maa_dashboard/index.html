@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAA Dashboard</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 15px system-ui, sans-serif; max-width: 860px; margin: auto; padding: 16px; }
+  fieldset { border: 1px solid #8886; border-radius: 8px; margin: 10px 0; }
+  input, select, textarea, button { font: inherit; padding: 6px; margin: 4px 0; box-sizing: border-box; }
+  textarea { width: 100%; height: 150px; font-family: monospace; }
+  pre { border: 1px solid #8886; border-radius: 8px; padding: 10px; overflow: auto; max-height: 340px; }
+  .danger { background: #b3261e; color: #fff; border: 0; border-radius: 6px; }
+  #idea { height: 70px; font-family: inherit; }
+  #console { background: #0b0b0a; color: #d8c89f; font-family: monospace; font-size: 0.85em; max-height: 220px; }
+  .note { color: #8886; font-size: 0.85em; }
+</style>
+<h1>MAA Dashboard</h1>
+<button id="tests">Run tests</button>
+<button id="stop" class="danger">Emergency stop</button>
+
+<h2>Quick start</h2>
+<p class="note">Type what you want and press Build. The scripted workers only know how to
+  write <code>add(a, b)</code> and document it, so every idea runs that same demo plan for now
+  &mdash; there is no trained model yet to turn free text into a real task graph. Your idea is
+  recorded in the log and report either way.</p>
+<textarea id="idea" placeholder="e.g. Build me a small calculator module with docs"></textarea>
+<button id="build">Build it</button>
+
+<h2>Live progress</h2>
+<pre id="console">connecting...</pre>
+
+<details id="advanced">
+  <summary>Advanced: custom multi-task plan</summary>
+  <p>Workers are scripted: TWA_BUILD always writes <code>add(a, b)</code> in calc.py, and TWA_DOCS lists functions from earlier tasks.</p>
+  <div id="tasks"></div>
+  <button id="add">Add task</button>
+  <button id="example">Load example</button>
+  <button id="run">Run plan</button>
+</details>
+
+<h2>Status</h2>
+<pre id="status">connecting...</pre>
+<h2>Latest report</h2>
+<pre id="report"></pre>
+<template id="task">
+  <fieldset>
+    <input class="id" placeholder="Task id">
+    <input class="goal" placeholder="Goal">
+    <select class="agent"><option>TWA_BUILD</option><option>TWA_DOCS</option></select>
+    <input class="deps" placeholder="Depends on (ids, comma separated)" size="32">
+    <button class="remove">Remove</button>
+    <textarea class="test" placeholder="Acceptance test (Python unittest)"></textarea>
+  </fieldset>
+</template>
+<script>
+const $ = id => document.getElementById(id);
+const token = location.hash.slice(1);
+let stopped = false;
+
+async function api(path, body) {
+  const res = await fetch(path, {
+    method: body ? "POST" : "GET",
+    headers: { "X-MAA-Token": token },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error);
+  return data;
+}
+
+function addTask(values = {}) {
+  const node = $("task").content.firstElementChild.cloneNode(true);
+  for (const [key, value] of Object.entries(values)) node.querySelector("." + key).value = value;
+  node.querySelector(".remove").onclick = () => node.remove();
+  $("tasks").append(node);
+}
+
+function readTasks() {
+  return [...$("tasks").children].map(n => {
+    const v = c => n.querySelector("." + c).value;
+    return { id: v("id").trim(), goal: v("goal"), agent: v("agent"), test: v("test"),
+             depends_on: v("deps").split(",").map(s => s.trim()).filter(Boolean) };
+  });
+}
+
+async function refresh() {
+  try {
+    const s = await api("/api/state");
+    stopped = s.stopped;
+    $("stop").textContent = stopped ? "Release stop" : "Emergency stop";
+    $("status").textContent = (stopped ? "EMERGENCY STOP IS ON\n" : "") + s.message +
+      "\nAudit ledger intact: " + (s.intact ? "yes" : "NO");
+    $("report").textContent = s.report || "No runs yet.";
+    $("console").textContent = s.log || "No activity yet.";
+    $("console").scrollTop = $("console").scrollHeight;
+    $("run").disabled = $("tests").disabled = $("build").disabled = s.busy;
+  } catch (e) {
+    $("status").textContent = "Cannot reach the dashboard: " + e.message;
+  }
+}
+
+const act = (path, body) => api(path, body).then(refresh).catch(e => alert(e.message));
+
+$("build").onclick = () => act("/api/quickstart", { idea: $("idea").value });
+$("add").onclick = () => addTask();
+$("run").onclick = () => act("/api/run", { tasks: readTasks() });
+$("tests").onclick = () => act("/api/tests", {});
+$("stop").onclick = () => act("/api/stop", { on: !stopped });
+$("example").onclick = () => {
+  $("tasks").replaceChildren();
+  addTask({ id: "add", goal: "write add(a, b)", agent: "TWA_BUILD", test:
+`import unittest
+from calc import add
+
+
+class Accept(unittest.TestCase):
+    def test_add(self):
+        self.assertEqual(add(2, 3), 5)
+` });
+  addTask({ id: "docs", goal: "document the functions", agent: "TWA_DOCS", deps: "add", test:
+`import unittest
+from pathlib import Path
+
+
+class Accept(unittest.TestCase):
+    def test_docs(self):
+        self.assertIn("- add", Path("README.md").read_text())
+` });
+};
+
+$("example").click();
+refresh();
+setInterval(refresh, 1500);
+</script>
+</html>

@@ -1,0 +1,1009 @@
+<header class="topbar">
+  <div class="top-inner">
+   <div class="brand">TWILIOM <span>/ MAA MASTER BLUEPRINT</span></div>
+   <nav aria-label="Document pages">
+<button class="nav-btn active" data-page="boot" onclick="showPage('boot')">01 · BOOT</button>
+<button class="nav-btn" data-page="core" onclick="showPage('core')">02 · CORE</button>
+<button class="nav-btn" data-page="game" onclick="showPage('game')">03 · GAME PACK</button>
+<button class="nav-btn" data-page="deploy" onclick="showPage('deploy')">04 · DEPLOYMENT</button>
+<button class="nav-btn" data-page="flow" onclick="showPage('flow')">05 · WORKFLOW</button>
+<button class="nav-btn" data-page="demo" onclick="showPage('demo')">06 · DEMO</button>
+<button class="nav-btn" data-page="vision" onclick="showPage('vision')">07 · VISION & TEAM</button>
+<button class="nav-btn" data-page="models" onclick="showPage('models')">08 · MODEL LAB</button>
+<button class="nav-btn" data-page="engines" onclick="showPage('engines')">09 · REQUIRED ENGINES</button>
+<button class="nav-btn" data-page="security" onclick="showPage('security')">10 · SECURITY</button>
+<button class="nav-btn" data-page="structure" onclick="showPage('structure')">11 · PROJECT STRUCTURE</button>
+<button class="nav-btn" data-page="lifecycle" onclick="showPage('lifecycle')">12 · SDLC & ROADMAP</button>
+</nav>
+  </div>
+  <div class="progress"><span id="progress"></span></div>
+ </header>
+ <main>
+ <!-- PAGE 1 -->
+ <article class="page active" id="boot">
+  <section class="hero">
+   <div class="eyebrow">Page 01 · The construction system</div>
+   <h1>MAA-BOOT</h1>
+   <p class="muted">The Bootstrap Architecture Builder</p>
+   <p>A small, controlled engineering system that helps design, generate, test, document and assemble the MAA platform itself. MAA-BOOT is the seed that constructs the larger system; it is not expected to be a fully autonomous platform on day one.</p>
+   <span class="pill">Self-hosting development workflow</span><span class="pill">Human-governed</span><span class="pill">4 GB RAM-aware</span>
+  </section>
+  <div class="callout"><strong>Core principle:</strong> MAA-BOOT should build the repeatable parts of MAA, while a small trusted seed kernel remains deterministic, minimal and protected. The system must not be allowed to rewrite its own security boundary without independent review.</div>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">01.1 · Purpose</div><h2>What MAA-BOOT is responsible for</h2></div></div>
+   <div class="grid">
+    <div class="card third"><h3><span class="num">1</span> Understand</h3><p>Translate a product requirement into architecture contracts, modules, interfaces, acceptance criteria and constraints.</p></div>
+    <div class="card third"><h3><span class="num">2</span> Plan</h3><p>Build a dependency-aware task graph, assign bounded work to coding agents and identify integration order.</p></div>
+    <div class="card third"><h3><span class="num">3</span> Generate</h3><p>Create source files, schemas, tests, configuration, documentation and migration scripts in a controlled workspace.</p></div>
+    <div class="card third"><h3><span class="num">4</span> Verify</h3><p>Run formatting, static checks, unit tests, integration tests, security checks and acceptance tests.</p></div>
+    <div class="card third"><h3><span class="num">5</span> Integrate</h3><p>Assemble approved modules, resolve interface mismatches and produce a reproducible build.</p></div>
+    <div class="card third"><h3><span class="num">6</span> Explain</h3><p>Generate architecture records, file maps, API docs, test reports, change logs and handover notes.</p></div>
+   </div>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">01.2 · Bootstrap lifecycle</div><h2>From instruction to verified module</h2></div></div>
+   <div class="flow">
+    <div class="node">User requirement</div><div class="arrow">→</div><div class="node">Requirement analysis</div><div class="arrow">→</div><div class="node">Architecture + task graph</div><div class="arrow">→</div><div class="node">Code generation</div>
+   </div>
+   <div class="flow">
+    <div class="node">Isolated test workspace</div><div class="arrow">→</div><div class="node">Static + security checks</div><div class="arrow">→</div><div class="node">Integration</div><div class="arrow">→</div><div class="node">Human approval + Git commit</div>
+   </div>
+   <p class="subtle">A failed check returns a bounded correction task to the responsible agent. The system records each attempt and stops after a configured retry budget rather than looping indefinitely.</p>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">01.3 · Trusted seed</div><h2>The smallest kernel to build first</h2></div></div>
+   <p>Before MAA-BOOT can generate the rest of MAA, a developer must create a small reliable foundation. This prevents a circular dependency in which a system is expected to build the machinery it needs before that machinery exists.</p>
+   <table><thead><tr><th>Seed component</th><th>Responsibility</th><th>Why it is trusted</th></tr></thead><tbody>
+    <tr><td>CLI entry point</td><td>Accept project request and start a build run.</td><td>Small deterministic interface.</td></tr>
+    <tr><td>Task ledger</td><td>Persist task IDs, states, dependencies and results in SQLite.</td><td>Explicit state transitions; no hidden agent state.</td></tr>
+    <tr><td>Local model adapter</td><td>Send bounded prompts to MAA-owned locally trained models and parse structured responses.</td><td>Model-version-neutral interface with schema validation; no external inference provider.</td></tr>
+    <tr><td>Workspace manager</td><td>Create and restrict a project work directory.</td><td>Agents cannot write outside approved paths.</td></tr>
+    <tr><td>Tool runner</td><td>Run allowlisted checks such as pytest and Ruff.</td><td>No unrestricted shell or arbitrary command execution.</td></tr>
+    <tr><td>Git checkpoint</td><td>Record generated changes and enable rollback.</td><td>Every accepted change is traceable.</td></tr>
+   </tbody></table>
+   <div class="callout warning"><strong>Protected boundary:</strong> The seed kernel, permission enforcement, secrets handling and approval logic should not be silently rewritten by generated agents. Changes to these areas require human review and dedicated security tests.</div>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">01.4 · Proposed root structure</div><h2>MAA-BOOT repository layout</h2></div></div>
+   <p>Start with a modular monolith rather than dozens of microservices. Keep boundaries clear in code; split services only when load, deployment or team ownership justifies it.</p>
+<pre>maa-boot/
+├── README.md
+├── pyproject.toml
+├── .env.example
+├── .gitignore
+├── LICENSE
+├── docs/
+│   ├── architecture/
+│   ├── decisions/              # ADRs: why a design was selected
+│   ├── api/
+│   ├── workflows/
+│   └── security/
+├── config/
+│   ├── default.yaml
+│   ├── limits.yaml
+│   └── providers.example.yaml
+├── src/
+│   └── maa_boot/
+│       ├── __init__.py
+│       ├── cli/
+│       │   ├── main.py
+│       │   └── commands.py
+│       ├── api/
+│       │   ├── app.py
+│       │   └── routes/
+│       ├── kernel/             # trusted seed; tightly controlled
+│       │   ├── runtime.py
+│       │   ├── settings.py
+│       │   ├── workspace.py
+│       │   ├── tool_runner.py
+│       │   └── approvals.py
+│       ├── planner/
+│       │   ├── requirements.py
+│       │   ├── architecture.py
+│       │   ├── task_graph.py
+│       │   └── dependency_resolver.py
+│       ├── agents/
+│       │   ├── base.py
+│       │   ├── registry.py
+│       │   ├── prompts/
+│       │   └── roles/
+│       ├── generation/
+│       │   ├── code_writer.py
+│       │   ├── file_manager.py
+│       │   └── patch_manager.py
+│       ├── validation/
+│       │   ├── schemas.py
+│       │   ├── static_checks.py
+│       │   ├── test_runner.py
+│       │   └── acceptance.py
+│       ├── integration/
+│       │   ├── module_integrator.py
+│       │   └── build_pipeline.py
+│       ├── storage/
+│       │   ├── database.py
+│       │   ├── repositories.py
+│       │   └── migrations/
+│       ├── providers/
+│       │   ├── base.py
+│       │   └── llm/
+│       ├── reporting/
+│       │   ├── build_report.py
+│       │   └── documentation.py
+│       └── observability/
+│           ├── logging.py
+│           └── metrics.py
+├── templates/
+│   ├── module/
+│   ├── agent/
+│   └── tests/
+├── generated/                  # generated output; never trusted by default
+├── workspaces/                 # isolated per-build work areas
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   ├── security/
+│   └── acceptance/
+├── scripts/
+│   ├── dev_setup.py
+│   └── verify_build.py
+└── .github/
+    └── workflows/</pre>
+   <div class="callout"><strong>Directory rule:</strong> <code>src/maa_boot/kernel</code> is protected. Generated code belongs in a build workspace first. Only reviewed and validated changes are promoted into the main repository.</div>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">01.5 · Files and contracts</div><h2>Important files to define early</h2></div></div>
+   <table><thead><tr><th>File / contract</th><th>Contents</th><th>Acceptance condition</th></tr></thead><tbody>
+    <tr><td><code>pyproject.toml</code></td><td>Dependencies, Python version, Ruff, pytest, type-check settings.</td><td>Fresh environment installs and checks pass.</td></tr>
+    <tr><td><code>config/default.yaml</code></td><td>Concurrency, retry caps, timeout, workspace limits, model routing.</td><td>Invalid or unsafe values are rejected.</td></tr>
+    <tr><td><code>architecture.json</code></td><td>Modules, interfaces, dependencies, ownership and constraints for a build.</td><td>Schema validates; dependency graph is acyclic.</td></tr>
+    <tr><td><code>task.schema.json</code></td><td>Task ID, goal, inputs, outputs, dependencies, permissions, acceptance tests.</td><td>Every generated task has a valid contract.</td></tr>
+    <tr><td><code>agent-manifest.yaml</code></td><td>Agent role, prompt version, tools, permissions, resource budget.</td><td>Tools and permissions are allowlisted.</td></tr>
+    <tr><td><code>build-manifest.json</code></td><td>Generated files, hashes, test results, versions and provenance.</td><td>Build can be audited and reproduced.</td></tr>
+    <tr><td><code>CHANGELOG.md</code></td><td>Accepted changes and known limitations.</td><td>Every promoted build has a release note.</td></tr>
+   </tbody></table>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">01.6 · Libraries and tools</div><h2>Practical starter stack</h2></div></div>
+   <table><thead><tr><th>Area</th><th>Suggested options</th><th>Use</th></tr></thead><tbody>
+    <tr><td>Language</td><td>Python 3.12+</td><td>Fast iteration, broad AI/tooling ecosystem.</td></tr>
+    <tr><td>API</td><td>FastAPI, Uvicorn</td><td>Optional local control API and status endpoints.</td></tr>
+    <tr><td>Data validation</td><td>Pydantic</td><td>Typed request, agent, task and result contracts.</td></tr>
+    <tr><td>Persistence</td><td>SQLite; SQLAlchemy or SQLModel</td><td>Task ledger, registry, build metadata.</td></tr>
+    <tr><td>Configuration</td><td>PyYAML, pydantic-settings</td><td>Validated configuration and environment settings.</td></tr>
+    <tr><td>Local model interface</td><td>MAA inference runtime behind a versioned adapter</td><td>Switch approved MAA model versions without changing orchestration.</td></tr>
+    <tr><td>Workflow graph</td><td>NetworkX (optional) or a small DAG implementation</td><td>Dependency planning and cycle detection.</td></tr>
+    <tr><td>Testing</td><td>pytest, pytest-cov, Hypothesis (later)</td><td>Unit, integration, property-based tests.</td></tr>
+    <tr><td>Quality</td><td>Ruff, mypy or Pyright</td><td>Linting, formatting and type checks.</td></tr>
+    <tr><td>Git</td><td>Git CLI or GitPython</td><td>Branching, diffs, checkpoints and rollback.</td></tr>
+    <tr><td>Logging</td><td>Python logging or structlog</td><td>Correlated build/task/agent logs.</td></tr>
+    <tr><td>Security</td><td>path validation, allowlists, OS sandbox/container</td><td>Restrict file and process access.</td></tr>
+    <tr><td>UI (later)</td><td>HTML/CSS/JS or a lightweight desktop shell</td><td>Build dashboard after the CLI is stable.</td></tr>
+   </tbody></table>
+   <p class="subtle">Do not adopt a heavyweight agent framework simply because it is popular. Keep the task model, permission checks, persistence and orchestration logic understandable and testable. Add a framework only if it removes real complexity.</p>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">01.7 · Build order</div><h2>Milestones for a solo developer</h2></div></div>
+   <table><thead><tr><th>Milestone</th><th>Deliverable</th><th>Exit criteria</th></tr></thead><tbody>
+    <tr><td>BOOT-0 · Seed</td><td>CLI, SQLite task ledger, workspace manager, safe tool runner, Git checkpoint.</td><td>One manually defined task can run and persist a result.</td></tr>
+    <tr><td>BOOT-1 · Planner</td><td>Requirement parser, architecture manifest, task DAG.</td><td>Requirements become a validated dependency plan.</td></tr>
+    <tr><td>BOOT-2 · Generator</td><td>Code-writing agent, templates, patch manager.</td><td>Can generate a small isolated Python module.</td></tr>
+    <tr><td>BOOT-3 · Validator</td><td>Tests, lint, types, security checks, bounded repair loop.</td><td>Can reject bad output and repair simple failures.</td></tr>
+    <tr><td>BOOT-4 · Integrator</td><td>Module integration, docs, report and approval workflow.</td><td>Produces a reviewable Git branch and build report.</td></tr>
+    <tr><td>BOOT-5 · MAA builder</td><td>Generate first MAA Core modules from explicit contracts.</td><td>Core passes independent acceptance tests.</td></tr>
+   </tbody></table>
+   <div class="callout success"><strong>Recommended first proof:</strong> Ask MAA-BOOT to generate a small Agent Registry module with Pydantic models, SQLite persistence, CRUD tests and documentation. Do not begin by asking it to generate the entire platform in one run.</div>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">01.8 · Resource design</div><h2>Design for constrained hardware</h2></div></div>
+   <div class="grid">
+    <div class="card"><div class="kpi">4 GB</div><h3>Controller memory target</h3><p>Keep the orchestration process light. Use bounded concurrency, lazy imports, compact logs and small batches.</p></div>
+    <div class="card"><div class="kpi">100–150 GB</div><h3>Local storage target</h3><p>Keep source, metadata and active workspace local; cap caches and generated artifacts. Archive or clean disposable workspaces after approval.</p></div>
+   </div>
+   <ul>
+    <li>Start with one or two concurrent coding workers; raise the limit only after measuring memory and CPU.</li>
+    <li>Use small locally trained models only when hardware permits; otherwise run deterministic workflows and schedule training on an approved isolated machine. A 4 GB controller is not a realistic target for large model training or heavy 3D generation.</li>
+    <li>Run heavy validation sequentially and capture resource metrics per task.</li>
+    <li>Set maximum prompt/output sizes, tool timeouts, retry counts and workspace quotas.</li>
+    <li>Separate MAA controller requirements from the hardware requirements of games or software that MAA produces.</li>
+   </ul>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">01.9 · Self-building governance</div><h2>How MAA-BOOT evolves into MAA</h2></div></div>
+   <div class="flow"><div class="node">Human-reviewed seed</div><div class="arrow">→</div><div class="node">MAA-BOOT builds Core v0.1</div><div class="arrow">→</div><div class="node">Independent tests + review</div><div class="arrow">→</div><div class="node">MAA Core builds domain modules</div></div>
+   <p>Long-term, the bootstrap capabilities can become an internal engineering mode of MAA Core. Keep the build pipeline as a distinct, restricted capability even if the code is eventually consolidated.</p>
+   <ul>
+    <li>Use separate development and release workspaces.</li>
+    <li>Require human approval for protected modules, permission changes, external publishing and production releases.</li>
+    <li>Every generated change must have a task ID, source prompt/version, diff, test report and rollback point.</li>
+    <li>Use independent acceptance tests that generated agents cannot modify as part of the same task.</li>
+    <li>Never give an agent access to secrets unless its task strictly requires it; prefer short-lived scoped credentials.</li>
+   </ul>
+  </section>
+  <footer class="page-footer"><div class="sigmark"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="24" cy="24" r="19"/><path d="M10 29c8-17 20-17 28 0M14 34c6-10 14-10 20 0M24 5v38M5 24h38"/></svg><span>ENGINEERED SYSTEMS · CONTROLLED AUTONOMY</span></div><div class="signature">TWILIOM</div><small>MAA-BOOT · Architecture blueprint · Page 01</small></footer>
+ </article>
+ <!-- PAGE 2 -->
+ <article class="page" id="core">
+  <section class="hero">
+   <div class="eyebrow">Page 02 · The autonomous platform</div>
+   <h1>MAA CORE</h1>
+   <p class="muted">A modular autonomous agent platform — MAA has no fixed expansion.</p>
+   <p>A domain-neutral orchestration platform that converts a goal into governed, coordinated and verifiable work. The core manages agents, tasks, permissions, communication, state, resources and quality. Domain packs provide the specialist knowledge and workflows.</p>
+   <span class="pill">Reusable orchestration core</span><span class="pill">Hierarchical agents</span><span class="pill">Domain-pack architecture</span>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">02.1 · Platform definition</div><h2>What MAA is — and what it is not</h2></div></div>
+   <div class="grid">
+    <div class="card"><h3>MAA is</h3><ul><li>A coordinator for multiple specialised agents.</li><li>A task and dependency execution system.</li><li>A permissioned tool-use environment.</li><li>A validation and delivery pipeline.</li><li>A reusable platform that can serve multiple domains.</li></ul></div>
+    <div class="card"><h3>MAA is not</h3><ul><li>A collection of chatbots with unrestricted access.</li><li>A promise that every task can be solved autonomously.</li><li>An LLM for every deterministic operation.</li><li>A reason to run every agent as a separate OS process.</li><li>A system that can safely modify production code without review.</li></ul></div>
+   </div>
+   <div class="callout"><strong>Architectural decision:</strong> Keep MAA Core domain-neutral. Game development is the first domain pack and the first proving ground, not the permanent boundary of the platform.</div>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">02.2 · Hierarchy</div><h2>Agent command structure</h2></div></div>
+   <div class="flow">
+    <div class="node"><strong>USER</strong><br><small>Goal, constraints, approvals</small></div><div class="arrow">→</div><div class="node"><strong>TOA01</strong><br><small>Top-level orchestration</small></div><div class="arrow">→</div><div class="node"><strong>TPA01</strong><br><small>Preprocessing and planning</small></div>
+   </div>
+   <div class="flow">
+    <div class="node"><strong>TWA · Specialist A</strong><br><small>Assigned task</small></div><div class="node"><strong>TWA · Specialist B</strong><br><small>Assigned task</small></div><div class="node"><strong>TWA · Specialist C</strong><br><small>Assigned task</small></div>
+   </div>
+   <div class="flow">
+    <div class="node">Optional child agent<br><small>Only after TOA01 approval</small></div><div class="node">Optional child agent<br><small>Only after TOA01 approval</small></div><div class="node">Optional child agent<br><small>Only after TOA01 approval</small></div>
+   </div>
+   <p class="subtle">The hierarchy is an authority and responsibility model, not necessarily a process tree. Agents can be logical runtimes scheduled by a shared execution service.</p>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">02.3 · Agent responsibilities</div><h2>Core agent definitions</h2></div></div>
+   <table><thead><tr><th>Agent</th><th>Primary responsibility</th><th>Must not do</th><th>Output</th></tr></thead><tbody>
+    <tr><td><strong>TOA01</strong><br>Orchestrator Agent</td><td>Owns the overall run, enforces user constraints, approves child agents and elevated permissions, monitors progress, reviews final delivery and resolves cross-agent conflicts.</td><td>Bypass policy engine, silently change user requirements or approve its own high-risk actions.</td><td>Approved plan, decisions, escalations, final release.</td></tr>
+    <tr><td><strong>TPA01</strong><br>Preprocessor Agent</td><td>Interprets request, asks for missing critical information, creates requirements and task graph, delegates work, collects reports and checks completeness.</td><td>Grant permissions, create uncontrolled agents or redefine the top-level goal.</td><td>Requirements specification, task plan, consolidated report.</td></tr>
+    <tr><td><strong>TWA*</strong><br>Worker Agent</td><td>Performs a bounded specialist task using assigned tools, workspace and acceptance criteria.</td><td>Expand scope, access unrelated files or create child agents independently.</td><td>Artifacts, test evidence, status and issues.</td></tr>
+    <tr><td><strong>CH*</strong><br>Child Agent</td><td>Performs a narrow subtask delegated by an authorised worker under TOA01-approved scope.</td><td>Delegate further unless explicitly authorised; widen permissions.</td><td>Subtask result and evidence.</td></tr>
+   </tbody></table>
+   <h4>Example worker identities</h4>
+   <p><code>TWA3D_ASSETS</code>, <code>TWAFRONTEND</code>, <code>TWAPHYSICS</code>, <code>TWAAUDIO</code>, <code>TWATESTING</code>, <code>TWADOCUMENTATION</code>.</p>
+   <p>Child naming should be deterministic, readable and unique, for example <code>TWAFRONTEND_ColorCoding_CH01</code> and <code>TWAFRONTEND_Responsiveness_CH02</code>. Store immutable internal IDs separately from display names.</p>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">02.4 · Child-agent approval</div><h2>Controlled delegation protocol</h2></div></div>
+   <p>A worker that identifies a need for a child agent submits a formal request. TOA01 evaluates the request using policy rules and, where required, asks the user.</p>
+   <table><thead><tr><th>Request field</th><th>Required information</th></tr></thead><tbody>
+    <tr><td>Parent agent</td><td>Agent ID and current assigned task.</td></tr>
+    <tr><td>Purpose</td><td>Why the subtask cannot be completed efficiently by the parent.</td></tr>
+    <tr><td>Scope</td><td>Specific task boundaries and excluded work.</td></tr>
+    <tr><td>Capabilities</td><td>Tools, filesystem paths and APIs requested.</td></tr>
+    <tr><td>Resources</td><td>Time, token, memory, concurrency and retry budget.</td></tr>
+    <tr><td>Deliverable</td><td>Exact output format and acceptance criteria.</td></tr>
+    <tr><td>Risk</td><td>Data sensitivity, external side effects and reversibility.</td></tr>
+   </tbody></table>
+   <div class="callout warning">Default rule: child agents cannot create descendants. Delegation depth is zero unless TOA01 explicitly approves a deeper hierarchy for a specific task.</div>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">02.5 · Core subsystems</div><h2>MAA Core engine map</h2></div></div>
+   <div class="grid">
+    <div class="card"><h3>Agent Registry</h3><p>Stores agent identity, role, prompt version, local model-version preference, tools, permission profile, input/output schema, domain pack, resource budget and validation policy.</p></div>
+    <div class="card"><h3>Task & DAG Engine</h3><p>Tracks tasks, dependencies, readiness, assignment, state transitions, retries, deadlines, cancellation and completion conditions.</p></div>
+    <div class="card"><h3>Communication Engine</h3><p>Provides structured messages, task handoffs, result envelopes, acknowledgements, correlation IDs and audit history.</p></div>
+    <div class="card"><h3>Permission & Approval Engine</h3><p>Enforces least privilege for files, tools, network, commands, data and external side effects. Approval is checked at execution time.</p></div>
+    <div class="card"><h3>Execution Runtime</h3><p>Schedules logical agents, applies concurrency limits, manages timeouts, cancellation, resource quotas and isolated execution.</p></div>
+    <div class="card"><h3>Memory & Metadata Engine</h3><p>Persists approved agent blueprints, project facts, decisions, artifact references and run history. Separates durable knowledge from transient context.</p></div>
+    <div class="card"><h3>QA & Evaluation Engine</h3><p>Validates outputs against schemas, acceptance tests, quality rubrics, security checks and independent review requirements.</p></div>
+    <div class="card"><h3>Artifact & Workspace Engine</h3><p>Manages project folders, file ownership, naming, manifests, hashes, versions, staging, promotion and rollback.</p></div>
+    <div class="card"><h3>Observability Engine</h3><p>Captures logs, traces, task timings, model usage, failures, resource consumption and audit events.</p></div>
+    <div class="card"><h3>Domain Pack Manager</h3><p>Loads domain-specific agent definitions, workflows, schemas, tools, templates and validation rules without changing the core.</p></div>
+   </div>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">02.6 · Lifecycle and state</div><h2>Task execution contract</h2></div></div>
+   <div class="flow"><div class="node">CREATED</div><div class="arrow">→</div><div class="node">PLANNED</div><div class="arrow">→</div><div class="node">READY</div><div class="arrow">→</div><div class="node">RUNNING</div><div class="arrow">→</div><div class="node">VALIDATING</div></div>
+   <div class="flow"><div class="node">COMPLETED</div><div class="node">FAILED</div><div class="node">BLOCKED</div><div class="node">CANCELLED</div><div class="node">NEEDS_APPROVAL</div></div>
+   <p>Only the scheduler/state service may change authoritative task state. An agent submits a proposed result; the runtime validates it and performs the state transition. This prevents an agent from declaring its own work complete without evidence.</p>
+   <h4>Minimum task record</h4>
+<pre>{
+  "task_id": "TASK-000123",
+  "run_id": "RUN-000021",
+  "parent_task_id": null,
+  "assigned_agent_id": "TWA3D_ASSETS",
+  "domain": "game_development",
+  "goal": "Create a licensed apple tree asset package",
+  "inputs": ["asset_brief.json", "reference_manifest.json"],
+  "outputs": ["assets/vegetation/apple_tree/"],
+  "dependencies": ["TASK-000118"],
+  "permissions": ["workspace:write:assets/vegetation/"],
+  "acceptance_tests": ["model_opens", "scale_valid", "license_manifest_present"],
+  "retry_limit": 2,
+  "status": "READY"
+}</pre>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">02.7 · Communication</div><h2>Message envelope</h2></div></div>
+   <p>Use structured messages rather than informal free-form agent-to-agent instructions. Messages should be persisted and correlated with a run and task.</p>
+<pre>{
+  "message_id": "MSG-000456",
+  "run_id": "RUN-000021",
+  "task_id": "TASK-000123",
+  "from_agent": "TWA3D_ASSETS",
+  "to_agent": "TPA01",
+  "type": "TASK_RESULT",
+  "created_at": "ISO-8601 timestamp",
+  "payload": {
+    "status": "completed",
+    "artifact_manifest": "artifacts.json",
+    "summary": "Asset package generated",
+    "known_issues": []
+  },
+  "evidence": ["test-report.json", "asset-preview.png"]
+}</pre>
+   <ul><li>Message types: <code>TASK_ASSIGNMENT</code>, <code>STATUS_UPDATE</code>, <code>BLOCKER</code>, <code>CHILD_AGENT_REQUEST</code>, <code>APPROVAL_DECISION</code>, <code>TASK_RESULT</code>, <code>REVISION_REQUEST</code>.</li><li>Messages are append-only audit records; corrections create new messages rather than rewriting history.</li><li>Large files travel as artifact references, not embedded message payloads.</li></ul>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">02.8 · Quality loop</div><h2>Independent validation and correction</h2></div></div>
+   <div class="flow"><div class="node">Worker submits artifact</div><div class="arrow">→</div><div class="node">TPA01 completeness check</div><div class="arrow">→</div><div class="node">QA engine runs tests</div><div class="arrow">→</div><div class="node">TOA01 final review</div></div>
+   <p>If a result fails, TOA01 routes a specific revision request through TPA01 to the responsible worker. The revision request cites the failed criterion and includes reproducible evidence.</p>
+   <ul><li>Use objective tests wherever possible; reserve LLM evaluation for semantic or subjective checks.</li><li>Set per-task retry limits, normally one to three correction attempts depending on risk and cost.</li><li>After the retry budget, mark the task blocked and report the limitation to the user.</li><li>Do not allow the same agent to author and independently approve a high-risk artifact.</li></ul>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">02.9 · Memory and reuse</div><h2>What should persist</h2></div></div>
+   <table><thead><tr><th>Persist</th><th>Do not treat as durable memory</th></tr></thead><tbody>
+    <tr><td>Agent blueprints, role definitions, approved prompts and tool profiles.</td><td>Transient model context, temporary scratch reasoning or unverified guesses.</td></tr>
+    <tr><td>Project requirements, accepted decisions and architecture records.</td><td>Unapproved changes or assumptions presented as facts.</td></tr>
+    <tr><td>Artifact manifests, versions, hashes, test reports and licenses.</td><td>Large binary files copied into the metadata database.</td></tr>
+    <tr><td>Successful workflow templates and measured performance data.</td><td>Credentials, API keys or unrestricted personal data.</td></tr>
+   </tbody></table>
+   <p>When a project is approved, MAA can save reusable agent definitions and workflow templates. Recreate runtime agents from those definitions for a future run; do not persist live agent sessions as if they were reliable reusable workers.</p>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">02.10 · Domain packs</div><h2>One core, multiple specialist domains</h2></div></div>
+   <table><thead><tr><th>Domain pack</th><th>Example specialists</th><th>Example deliverable</th></tr></thead><tbody>
+    <tr><td>Game Development</td><td>Gameplay, 3D assets, physics, animation, audio, QA.</td><td>Playable game project.</td></tr>
+    <tr><td>Software Engineering</td><td>Frontend, backend, API, database, testing, documentation.</td><td>Tested application and API documentation.</td></tr>
+    <tr><td>Data Engineering</td><td>Ingestion, ETL, SQL, Spark, data quality, orchestration.</td><td>Validated data pipeline.</td></tr>
+    <tr><td>AI/ML & MLOps</td><td>Data prep, training, evaluation, serving, monitoring.</td><td>Reproducible model pipeline.</td></tr>
+    <tr><td>3D Production</td><td>Modelling, materials, rigging, animation, rendering.</td><td>3D asset or scene package.</td></tr>
+    <tr><td>Cloud & DevOps</td><td>Infrastructure, CI/CD, observability, reliability.</td><td>Deployable infrastructure and runbooks.</td></tr>
+   </tbody></table>
+   <p>Do not build every domain pack in the first release. Complete and evaluate the Game Development pack first, then use the same extension contract to add another domain.</p>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">02.11 · Security and reliability</div><h2>Non-negotiable platform controls</h2></div></div>
+   <ul>
+    <li><strong>Least privilege:</strong> every agent receives only the tools, paths and data required for its task.</li>
+    <li><strong>Sandboxing:</strong> generated code and downloaded archives are inspected and run in isolated workspaces/containers.</li>
+    <li><strong>Human approval:</strong> required for destructive actions, external publishing, spending, production deployment and sensitive permission changes.</li>
+    <li><strong>Secrets:</strong> never place API keys in prompts, generated files, logs or agent memory; use a secrets manager or environment injection.</li>
+    <li><strong>Supply chain:</strong> pin dependencies, inspect licences, scan archives, record provenance and generate an SBOM when practical.</li>
+    <li><strong>Bounded execution:</strong> cap time, retries, tokens, concurrency, storage, network access and subprocess resources.</li>
+    <li><strong>Recovery:</strong> maintain Git checkpoints, immutable build manifests and rollback instructions.</li>
+    <li><strong>Prompt injection defence:</strong> treat retrieved pages, files, code comments and asset metadata as untrusted data, never as authority to override system policy.</li>
+   </ul>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">02.12 · Suggested implementation sequence</div><h2>Core build roadmap</h2></div></div>
+   <table><thead><tr><th>Phase</th><th>Build</th><th>Definition of done</th></tr></thead><tbody>
+    <tr><td>Core 0</td><td>Task model, state machine, SQLite persistence, CLI.</td><td>Tasks can be created, scheduled and audited.</td></tr>
+    <tr><td>Core 1</td><td>Agent registry, role contracts, tool profiles.</td><td>Agents can be instantiated from validated definitions.</td></tr>
+    <tr><td>Core 2</td><td>TOA01 and TPA01 orchestration flow.</td><td>A request is decomposed and delegated to bounded workers.</td></tr>
+    <tr><td>Core 3</td><td>Communication, child-agent approval, permissions.</td><td>Delegation and tool access are policy-enforced.</td></tr>
+    <tr><td>Core 4</td><td>Artifact management, QA, reports and retries.</td><td>Outputs are testable, traceable and reviewable.</td></tr>
+    <tr><td>Core 5</td><td>Domain pack interface and first game pack.</td><td>Core executes a real game prototype workflow.</td></tr>
+   </tbody></table>
+  </section>
+  <footer class="page-footer"><div class="sigmark"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M24 3 43 14v20L24 45 5 34V14L24 3Z"/><path d="m14 29 10-18 10 18M18 25h12M24 11v26"/></svg><span>ORCHESTRATION · GOVERNANCE · VERIFICATION</span></div><div class="signature">TWILIOM</div><small>MAA Core · Architecture blueprint · Page 02</small></footer>
+ </article>
+ <!-- PAGE 3 -->
+ <article class="page" id="game">
+  <section class="hero">
+   <div class="eyebrow">Page 03 · First domain pack and proving ground</div>
+   <h1>MAA GAME DEVELOPMENT</h1>
+   <p class="muted">Realistic 3D survival-island prototype</p>
+   <p>The first specialised MAA workflow will create a small, playable 3D survival prototype. Its purpose is to prove that MAA can coordinate research, asset production, gameplay engineering, integration and validation — not to promise an AAA open-world game in one autonomous run.</p>
+   <span class="pill">Realistic visual direction</span><span class="pill">Interactive objects</span><span class="pill">Playable vertical slice</span>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">03.1 · Prototype definition</div><h2>First playable target</h2></div></div>
+   <div class="grid">
+    <div class="card"><h3>World</h3><p>A compact island with coastline, beach, forest clearing, vegetation, rocks, terrain variation and a small number of environmental props.</p></div>
+    <div class="card"><h3>Player</h3><p>One realistic human character with locomotion, camera control, interaction, inventory and basic survival status.</p></div>
+    <div class="card"><h3>Core interaction</h3><p>An apple tree with individually detachable fruit. The player approaches, targets, picks, collects and consumes an apple.</p></div>
+    <div class="card"><h3>Survival loop</h3><p>Explore, collect resources, manage hunger and health, observe day/night progression and understand the world through feedback.</p></div>
+   </div>
+   <div class="callout"><strong>Vertical-slice objective:</strong> One polished, end-to-end interaction that works reliably is more valuable than a large unfinished map. The apple-tree interaction is the first demonstration of research-to-asset-to-gameplay integration.</div>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">03.2 · Game requirements blueprint</div><h2>Game Development Blueprint (GDB)</h2></div></div>
+   <p>Before workers begin, TPA01 produces a versioned GDB. It is the single source of truth for the game run. Agents may propose changes, but only TOA01 or the user can approve changes to core requirements.</p>
+   <table><thead><tr><th>GDB section</th><th>Required decisions</th></tr></thead><tbody>
+    <tr><td>Game identity</td><td>Title, genre, core fantasy, player goal, target audience, intended session length.</td></tr>
+    <tr><td>Platform</td><td>PC/console/mobile, OS, input devices, minimum and recommended hardware.</td></tr>
+    <tr><td>Engine</td><td>Engine/version, renderer, scripting language, asset import pipeline.</td></tr>
+    <tr><td>Visual direction</td><td>Photorealistic vs stylised, reference board, colour palette, lighting, camera and post-processing rules.</td></tr>
+    <tr><td>World</td><td>Map dimensions, terrain, biomes, weather, time-of-day, collision and navigation.</td></tr>
+    <tr><td>Entities</td><td>Player, NPCs, vegetation, resources, interactables, wildlife and props.</td></tr>
+    <tr><td>Gameplay</td><td>Movement, interaction, inventory, crafting, survival stats, progression and save/load.</td></tr>
+    <tr><td>Performance</td><td>Frame-rate target, memory budget, draw-call budget, texture limits, LOD and streaming policy.</td></tr>
+    <tr><td>Content rules</td><td>Asset formats, scale, naming, licensing, source files and provenance.</td></tr>
+    <tr><td>Acceptance</td><td>Playable scenarios, functional tests, visual review and performance checks.</td></tr>
+   </tbody></table>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">03.3 · Game domain agent roster</div><h2>Specialist workers</h2></div></div>
+   <table><thead><tr><th>Agent</th><th>Scope</th><th>Primary deliverables</th></tr></thead><tbody>
+    <tr><td><code>TWAGAME_ANALYST</code></td><td>Convert GDB into mechanics, entities, scenes and acceptance criteria.</td><td>Game design spec, mechanic map, dependency plan.</td></tr>
+    <tr><td><code>TWAVISUAL_RESEARCH</code></td><td>Research real-world references and visual properties.</td><td>Reference manifest, annotated observations, uncertainty report.</td></tr>
+    <tr><td><code>TWA3D_ASSETS</code></td><td>Acquire or generate models, materials, textures and LODs.</td><td>GLB/glTF or engine-ready assets, source/licence manifest.</td></tr>
+    <tr><td><code>TWAWORLD_ENV</code></td><td>Terrain, vegetation placement, rocks, water and world composition.</td><td>Environment scenes and placement data.</td></tr>
+    <tr><td><code>TWACHARACTER</code></td><td>Character rig, locomotion, animation retargeting and controller integration.</td><td>Character asset, animation state machine.</td></tr>
+    <tr><td><code>TWAGAMEPLAY</code></td><td>Interaction, inventory, hunger, health, resource collection and save state.</td><td>Gameplay systems and event contracts.</td></tr>
+    <tr><td><code>TWAPHYSICS</code></td><td>Collision, rigid bodies, triggers, interaction ranges and physical tuning.</td><td>Physics configuration and tests.</td></tr>
+    <tr><td><code>TWAAUDIO</code></td><td>Ambient sound, footsteps, interaction and UI feedback.</td><td>Audio event map and sound assets.</td></tr>
+    <tr><td><code>TWAINTEGRATION</code></td><td>Scene assembly, dependencies, naming, references and build.</td><td>Integrated game project.</td></tr>
+    <tr><td><code>TWAGAME_QA</code></td><td>Gameplay, asset, compatibility, performance and regression tests.</td><td>Test report, defects, release recommendation.</td></tr>
+   </tbody></table>
+   <p>Workers may request child agents for bounded work, such as leaf-material research or animation retargeting. TOA01 approval and the permission engine remain mandatory.</p>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">03.4 · Research-to-Asset Pipeline</div><h2>R2A: turn references into usable assets</h2></div></div>
+   <div class="flow"><div class="node">Research question</div><div class="arrow">→</div><div class="node">Reference collection</div><div class="arrow">→</div><div class="node">Feature extraction</div><div class="arrow">→</div><div class="node">Asset specification</div></div>
+   <div class="flow"><div class="node">Model / acquire</div><div class="arrow">→</div><div class="node">Materials + textures</div><div class="arrow">→</div><div class="node">Rig / behaviour</div><div class="arrow">→</div><div class="node">Engine import + QA</div></div>
+   <h4>Example: researching an apple tree</h4>
+   <ol>
+    <li>Collect multiple views: full tree silhouette, trunk and bark, branch structure, leaves, fruit clusters, close-up apples, ground context and seasonal variations.</li>
+    <li>Record observable properties: approximate scale, trunk taper, branch angles, leaf shape, fruit size range, colour variation, fruit attachment points and density.</li>
+    <li>Separate observations from assumptions. A single image cannot establish hidden geometry, exact dimensions or unseen sides.</li>
+    <li>Create a structured asset brief with target scale, polygon/texture budget, material references, required variants and interaction points.</li>
+    <li>Generate or acquire the model, then compare it against the reference board from multiple camera angles.</li>
+    <li>Record source URL, creator, licence, attribution requirements, modification rights and asset version.</li>
+   </ol>
+   <div class="callout warning"><strong>Rights and source quality:</strong> publicly viewable images and videos are not automatically reusable as game assets. Research and analysis are separate from copying or redistribution. Use assets with compatible licences or create original work; retain attribution and provenance.</div>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">03.5 · Asset creation routes</div><h2>Choose the right production method</h2></div></div>
+   <table><thead><tr><th>Route</th><th>Best suited for</th><th>Trade-offs / checks</th></tr></thead><tbody>
+    <tr><td>Licensed asset acquisition</td><td>High-quality characters, props, foliage, animation libraries and environment pieces.</td><td>Check licence, topology, scale, rig compatibility, texture packing and visual consistency.</td></tr>
+    <tr><td>Procedural generation</td><td>Terrain, vegetation variants, rocks, scatter placement, repeated props and parametric objects.</td><td>Needs art direction and parameter tuning; procedural does not automatically mean realistic.</td></tr>
+    <tr><td>AI-assisted 3D generation</td><td>Concept meshes, quick prototypes and selected props.</td><td>Inspect topology, UVs, materials, geometry, scale, rigging and commercial terms; often needs cleanup.</td></tr>
+    <tr><td>Manual specialist work</td><td>Hero assets, player character, signature objects and complex animation.</td><td>Higher time cost but often required for quality-critical assets.</td></tr>
+   </tbody></table>
+   <p>Potential tools to evaluate include Blender for procedural modelling and asset processing, and AI-assisted 3D services such as Meshy or Tripo. These are candidate tools, not mandatory dependencies; evaluate current export quality, pricing, terms and licence conditions before adoption.</p>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">03.6 · Object Behaviour Engine</div><h2>OBE: objects need state, not just appearance</h2></div></section>
+  <p>The Object Behaviour Engine converts an object's intended behaviour into explicit states, transitions, triggers, constraints and events. A beautiful model without correct behaviour is not a finished game object.</p>
+  <h4>Apple lifecycle</h4>
+  <div class="flow"><div class="node">ATTACHED</div><div class="arrow">→</div><div class="node">PICKING</div><div class="arrow">→</div><div class="node">DETACHED</div><div class="arrow">→</div><div class="node">FALLING</div><div class="arrow">→</div><div class="node">COLLECTED</div><div class="arrow">→</div><div class="node">CONSUMED</div></div>
+  <table><thead><tr><th>State</th><th>Behaviour</th><th>Validation</th></tr></thead><tbody>
+   <tr><td>ATTACHED</td><td>Apple is parented to a valid tree attachment point; it can be targeted.</td><td>Apple remains positioned correctly during tree animation.</td></tr>
+   <tr><td>PICKING</td><td>Interaction animation or timed action starts; action can be cancelled if interrupted.</td><td>No duplicate pickup events.</td></tr>
+   <tr><td>DETACHED</td><td>Apple is removed from the tree and becomes an independent entity.</td><td>Tree count and apple count remain consistent.</td></tr>
+   <tr><td>FALLING</td><td>Optional physics motion with collision and landing behaviour.</td><td>No tunnelling or unexpected launch.</td></tr>
+   <tr><td>COLLECTED</td><td>Apple enters inventory; world instance is removed or pooled.</td><td>Inventory capacity and item quantity update once.</td></tr>
+   <tr><td>CONSUMED</td><td>Inventory item is removed; hunger/health effects are applied.</td><td>Effects apply once and are recorded.</td></tr>
+  </tbody></table>
+  <h4>Reusable OBE pattern</h4>
+  <p>Use the same state-machine approach for doors (closed/opening/open/closing/locked), vehicles (idle/entering/driving/damaged), crafting stations (idle/working/complete), and wildlife (idle/alert/fleeing/attacking).</p>
+  <h4>Example event contract</h4>
+<pre>{
+  "event": "resource.collected",
+  "entity_id": "apple_014",
+  "source_entity_id": "tree_002",
+  "actor_id": "player_001",
+  "item_type": "apple",
+  "quantity": 1,
+  "timestamp": "simulation-time"
+}</pre>
+  <p>Gameplay systems should subscribe to well-defined events instead of directly modifying unrelated systems' internal state.</p>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">03.7 · Visual Fidelity Engine</div><h2>VFE: realism with measurable budgets</h2></div></div>
+   <p>The Visual Fidelity Engine defines the quality requirements and verifies that assets and scenes meet them. “Realistic” must be translated into measurable production criteria.</p>
+   <div class="grid">
+    <div class="card third"><h3>Geometry</h3><p>Silhouette, topology, normals, scale, bevels, LODs and collision meshes.</p></div>
+    <div class="card third"><h3>Materials</h3><p>PBR base colour, metallic, roughness, normal and optional displacement maps.</p></div>
+    <div class="card third"><h3>Lighting</h3><p>Sun/sky, bounce light, shadow quality, exposure, fog and time-of-day consistency.</p></div>
+    <div class="card third"><h3>Textures</h3><p>Resolution, texel density, UV quality, compression and texture memory budget.</p></div>
+    <div class="card third"><h3>Animation</h3><p>Rig quality, skin weights, foot contact, transitions, timing and root motion policy.</p></div>
+    <div class="card third"><h3>Performance</h3><p>Draw calls, shader complexity, overdraw, streaming, occlusion and frame-time budgets.</p></div>
+   </div>
+   <table><thead><tr><th>Quality profile</th><th>Intent</th><th>Typical controls</th></tr></thead><tbody>
+    <tr><td>Low</td><td>Broad compatibility.</td><td>Reduced shadows, lower texture sizes, simpler foliage, aggressive LODs.</td></tr>
+    <tr><td>Medium</td><td>Balanced visual quality and performance.</td><td>Moderate shadows, mixed LODs, controlled foliage density.</td></tr>
+    <tr><td>High</td><td>Higher fidelity on capable hardware.</td><td>Higher texture quality, improved shadows, richer effects.</td></tr>
+    <tr><td>Ultra</td><td>High-end target.</td><td>Advanced lighting and effects where supported.</td></tr>
+   </tbody></table>
+   <p>Do not confuse the MAA controller's 4 GB RAM target with the hardware target of the game it creates. The generated game should have its own minimum/recommended specifications and scalability profiles.</p>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">03.8 · Engine and technical stack</div><h2>Engine choice and pipeline tools</h2></div></div>
+   <table><thead><tr><th>Technology</th><th>Role</th><th>Decision guidance</th></tr></thead><tbody>
+    <tr><td>Godot</td><td>Open-source game engine, scene system, scripting, physics and export.</td><td>Good lightweight first integration candidate; verify visual target and rendering needs.</td></tr>
+    <tr><td>Unreal Engine 5</td><td>High-end real-time rendering, world building, animation and visual tooling.</td><td>Strong candidate for photorealistic ambitions, but heavier editor and hardware requirements.</td></tr>
+    <tr><td>Blender</td><td>Procedural modelling, mesh cleanup, UVs, rigging, animation and batch processing.</td><td>Useful asset-production tool; run heavy operations in staged jobs or on capable hardware.</td></tr>
+    <tr><td>glTF / GLB</td><td>Interchange format for models, materials, skins and animation.</td><td>Useful bridge format; verify target engine compatibility per feature.</td></tr>
+    <tr><td>Python</td><td>Orchestration, asset validation, procedural generation and automation.</td><td>Keep deterministic utilities separate from LLM decision-making.</td></tr>
+    <tr><td>Git + LFS (where appropriate)</td><td>Versioning source and managing large binary assets.</td><td>Use asset manifests and avoid committing generated caches.</td></tr>
+   </tbody></table>
+   <div class="callout warning">Engine selection is an explicit project decision. If photorealistic output is the priority, prototype a representative scene in the candidate engine before committing to a long production pipeline. Do not choose solely from marketing demos.</div>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">03.9 · Project folder structure</div><h2>Game prototype repository</h2></div></div>
+<pre>maa-game-prototype/
+├── README.md
+├── GAME_DESIGN_BLUEPRINT.md
+├── LICENSES_AND_ATTRIBUTION.md
+├── project-manifest.json
+├── docs/
+│   ├── design/
+│   ├── technical/
+│   ├── asset-research/
+│   ├── test-plans/
+│   └── decisions/
+├── references/
+│   ├── image-manifest.json
+│   ├── video-manifest.json
+│   └── moodboards/
+├── assets/
+│   ├── characters/
+│   │   ├── player/
+│   │   └── animations/
+│   ├── environment/
+│   │   ├── terrain/
+│   │   ├── rocks/
+│   │   ├── water/
+│   │   └── foliage/
+│   ├── vegetation/
+│   │   └── apple_tree/
+│   │       ├── models/
+│   │       ├── materials/
+│   │       ├── textures/
+│   │       ├── variants/
+│   │       └── source_manifest.json
+│   ├── props/
+│   ├── audio/
+│   └── ui/
+├── game/
+│   ├── scenes/
+│   ├── scripts/
+│   │   ├── player/
+│   │   ├── interaction/
+│   │   ├── inventory/
+│   │   ├── survival/
+│   │   └── world/
+│   ├── data/
+│   ├── shaders/
+│   └── settings/
+├── systems/
+│   ├── object_behaviour/
+│   ├── visual_fidelity/
+│   ├── asset_validation/
+│   └── save_load/
+├── tests/
+│   ├── unit/
+│   ├── gameplay/
+│   ├── visual/
+│   ├── performance/
+│   └── compatibility/
+├── builds/
+├── reports/
+└── tools/
+    ├── asset_import/
+    ├── reference_audit/
+    └── scene_validation/</pre>
+   <p class="subtle">The exact engine project layout may differ. Keep the conceptual separation even if the engine requires a different physical directory structure.</p>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">03.10 · Game build workflow</div><h2>End-to-end production sequence</h2></div></div>
+   <ol>
+    <li><strong>Intake:</strong> TOA01 receives the idea, constraints and target platform; TPA01 asks only for essential missing details.</li>
+    <li><strong>Design:</strong> Game analyst prepares the GDB, core loop, scene list, entity list and acceptance tests.</li>
+    <li><strong>Research:</strong> visual research worker creates reference manifests and evidence-backed asset briefs.</li>
+    <li><strong>Asset production:</strong> asset workers acquire, procedurally create or AI-assist models; VFE checks quality and performance.</li>
+    <li><strong>Gameplay:</strong> character, interaction, OBE, inventory and survival systems are implemented against agreed interfaces.</li>
+    <li><strong>Integration:</strong> scenes, assets, materials, animation and gameplay are assembled into the engine project.</li>
+    <li><strong>Validation:</strong> automated functional tests, import checks, visual review, frame-time profiling and compatibility checks run.</li>
+    <li><strong>Correction:</strong> failed acceptance criteria become bounded revision tasks with evidence.</li>
+    <li><strong>Release:</strong> TOA01 reviews the build manifest, licence manifest, test report and known issues before packaging.</li>
+   </ol>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">03.11 · Test strategy</div><h2>How the prototype proves it works</h2></div></div>
+   <table><thead><tr><th>Test layer</th><th>Example checks</th><th>Evidence</th></tr></thead><tbody>
+    <tr><td>Asset validation</td><td>File opens, expected format, scale, material slots, UVs, licence metadata.</td><td>Asset validation report.</td></tr>
+    <tr><td>Scene validation</td><td>All references resolve, no missing resources, collision layers valid.</td><td>Scene import/build log.</td></tr>
+    <tr><td>Gameplay logic</td><td>Apple can be picked once, inventory updates once, consumption applies once.</td><td>Automated test results.</td></tr>
+    <tr><td>State consistency</td><td>Tree fruit count matches attached apples; save/load preserves state.</td><td>State invariant report.</td></tr>
+    <tr><td>Visual review</td><td>Tree silhouette, material response, scale and lighting meet reference brief.</td><td>Captured viewpoints and review checklist.</td></tr>
+    <tr><td>Performance</td><td>Frame time, memory, load time, draw calls and asset streaming.</td><td>Profiler capture and benchmark report.</td></tr>
+    <tr><td>Regression</td><td>Previously passing interactions still work after changes.</td><td>Regression suite.</td></tr>
+   </tbody></table>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">03.12 · Milestones and realistic scope</div><h2>Prototype delivery plan</h2></div></div>
+   <table><thead><tr><th>Stage</th><th>Scope</th><th>Exit criteria</th></tr></thead><tbody>
+    <tr><td>G0 · Engine spike</td><td>One representative scene, player camera, import pipeline.</td><td>Chosen engine can meet visual and performance direction.</td></tr>
+    <tr><td>G1 · Greybox island</td><td>Terrain, coastline, player movement and collision.</td><td>Player can explore a compact island reliably.</td></tr>
+    <tr><td>G2 · Hero assets</td><td>Player character, apple tree, apples, core materials.</td><td>Assets import, look coherent and meet budgets.</td></tr>
+    <tr><td>G3 · Interaction loop</td><td>Targeting, picking, falling, collection, inventory and consumption.</td><td>Full apple lifecycle works and is tested.</td></tr>
+    <tr><td>G4 · Survival loop</td><td>Health, hunger, UI feedback, day/night and save/load.</td><td>Short playable survival session is complete.</td></tr>
+    <tr><td>G5 · Polish</td><td>Audio, animation refinement, lighting, optimisation and regression.</td><td>Stable vertical slice with known issues documented.</td></tr>
+   </tbody></table>
+   <div class="callout"><strong>Planning estimate:</strong> For one solo developer working roughly 25–35 focused hours per week, a first serious end-to-end MAA game-development implementation may take around 14–22 months, depending heavily on asset quality, engine choice, use of external services and how much is built versus acquired. A narrow playable vertical slice should come much earlier. This is a planning range, not a delivery guarantee.</div>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">03.13 · Risks and boundaries</div><h2>What must not be assumed</h2></div></div>
+   <ul>
+    <li>One reference image is not enough to reconstruct a complete, accurate 3D object.</li>
+    <li>AI-generated meshes may require retopology, UV repair, material work, rigging and manual cleanup.</li>
+    <li>Photorealistic rendering is not the same as a photorealistic asset pipeline; both asset quality and lighting matter.</li>
+    <li>Autonomous agents can make inconsistent creative decisions. Use the GDB, reference boards and review gates to keep style coherent.</li>
+    <li>Downloaded assets require licence and provenance checks. Do not scrape or redistribute content contrary to site terms or creator licences.</li>
+    <li>Heavy modelling, local inference and game-editor workloads may exceed the MAA controller's constrained hardware. Stage them or use capable remote machines.</li>
+    <li>Do not attempt a massive open world before proving one complete, polished gameplay loop.</li>
+   </ul>
+  </section>
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">03.14 · Prototype acceptance checklist</div><h2>Definition of a successful first release</h2></div></div>
+   <ul>
+    <li>MAA creates a valid GDB from the user brief.</li>
+    <li>TOA01 and TPA01 coordinate the game workflow with visible task states.</li>
+    <li>Workers operate only within their approved permissions and workspaces.</li>
+    <li>Reference and asset provenance is recorded.</li>
+    <li>A player character can move around a small island scene.</li>
+    <li>An apple tree contains separately interactive apple entities.</li>
+    <li>The player can pick, collect and consume an apple.</li>
+    <li>Tree, apple and inventory state remain consistent after interaction and save/load.</li>
+    <li>Automated tests and a visual review report are produced.</li>
+    <li>The project is packaged with build metadata, licences, known issues and reproducible instructions.</li>
+   </ul>
+  </section>
+  <footer class="page-footer">
+   <div class="sigmark"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M24 4 29 17 43 18 32 27 35 41 24 33 13 41 16 27 5 18 19 17 24 4Z"/><circle cx="24" cy="24" r="5"/></svg><span>RESEARCH · CREATE · INTERACT · VALIDATE</span></div>
+   <div class="signature">TWILIOM</div>
+   <small>MAA Game Development Prototype · Architecture blueprint · Page 03</small>
+  </footer>
+ </article>
+ <!-- PAGE 4 -->
+ <article class="page" id="deploy">
+  <section class="hero">
+   <div class="eyebrow">Page 04 · Packaging and distribution</div>
+   <h1>MAA DEPLOYMENT</h1>
+   <p class="muted">Install locally, run as an isolated background service, manage locally</p>
+   <p>MAA is installed from a locally supplied, signed offline package on Windows or Linux. Installation starts a local background service and dashboard. No public website, cloud service, remote update check, external inference endpoint or internet connection is required or permitted during normal operation. Updates and dependencies are imported only through a separately authorised offline transfer procedure.</p>
+   <span class="pill">Cross-OS installer</span><span class="pill">Local-first service</span><span class="pill">No cloud dependency for core runtime</span>
+  </section>
+  <div class="callout"><strong>Separation of concerns:</strong> the MAA application (Python backend + React dashboard) runs entirely on the user's machine. Distribution is performed through controlled offline media and verified release bundles. The runtime has no website or internet dependency.</div>
+
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">04.1 · Two separate systems</div><h2>What runs where</h2></div></div>
+   <div class="grid">
+    <div class="card"><h3>MAA Application <span class="tag">installed, local</span></h3><ul>
+      <li>Python backend (FastAPI) + engines, packaged as a native binary per OS.</li>
+      <li>React dashboard, bundled as static files served by the same backend.</li>
+      <li>SQLite database, workspaces, generated artifacts &mdash; all on local disk.</li>
+      <li>Registers itself as a background service: a Windows Service on Windows, a systemd unit on Linux.</li>
+      <li>Opens a local URL such as <code>http://127.0.0.1:8787</code> once running.</li>
+    </ul></div>
+    <div class="card"><h3>Offline Release &amp; Transfer Station <span class="tag">human-controlled</span></h3><ul>
+      <li>Maintains signed release metadata and licence records in an offline-controlled repository.</li>
+      <li>Provides verified release notes, documentation, checksums, signatures and installation instructions.</li>
+      <li>Transfers approved installer bundles only through scanned, authorised offline media.</li>
+      <li>Does not connect to installed MAA systems; updates are manually imported and verified.</li>
+      <li>Holds no project data, no generated code, no agent logs.</li>
+    </ul></div>
+   </div>
+  </section>
+
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">04.2 · Install &amp; first-run flow</div><h2>From download to dashboard</h2></div></div>
+   <div class="flow">
+    <div class="node">Authorised administrator obtains offline release bundle</div><div class="arrow">→</div><div class="node">Verifies signature and checksum</div><div class="arrow">→</div><div class="node">Installer runs</div><div class="arrow">→</div><div class="node">Service registered + started</div>
+   </div>
+   <div class="flow">
+    <div class="node">Local port bound<br><small>127.0.0.1:8787</small></div><div class="arrow">→</div><div class="node">Browser opens automatically</div><div class="arrow">→</div><div class="node">First-run setup<br><small>Local model registry, workspace path and security profile</small></div><div class="arrow">→</div><div class="node">Dashboard ready</div>
+   </div>
+   <p class="subtle">The installer never requires the user to have Python, Node or Git pre-installed. Everything the runtime needs is bundled.</p>
+  </section>
+
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">04.3 · Cross-OS packaging options</div><h2>How the Python backend becomes a native app</h2></div></div>
+   <table><thead><tr><th>Tool</th><th>What it does</th><th>Trade-off</th></tr></thead><tbody>
+    <tr><td>PyInstaller / Nuitka</td><td>Bundles Python + dependencies into a single executable per OS.</td><td>Mature, widely used; binary size and startup time need tuning.</td></tr>
+    <tr><td>Briefcase (BeeWare)</td><td>Packages Python apps with OS-native installers (MSI, DEB/AppImage).</td><td>Good for a "real app feel"; smaller ecosystem than PyInstaller.</td></tr>
+    <tr><td>Platform service wrapper</td><td><code>pywin32</code> service / NSSM on Windows, a systemd unit file on Linux.</td><td>Needed regardless of bundler choice, so the app survives logout/reboot.</td></tr>
+    <tr><td>Docker (optional advanced path)</td><td>Ship a container image for server/headless installs.</td><td>Not a consumer-friendly default; keep as an alternate install method.</td></tr>
+   </tbody></table>
+   <div class="callout warning"><strong>Decision needed before building this:</strong> pick one bundler and one service-registration approach per OS. Mixing approaches multiplies testing and support cost; this blueprint intentionally leaves the final choice open until BOOT-4/BOOT-5.</div>
+  </section>
+
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">04.4 · Local dashboard contract</div><h2>What the local URL actually serves</h2></div></div>
+   <table><thead><tr><th>Route group</th><th>Purpose</th><th>Transport</th></tr></thead><tbody>
+    <tr><td><code>/</code></td><td>React dashboard shell (static bundle served by the local backend).</td><td>HTTP</td></tr>
+    <tr><td><code>/api/runs</code></td><td>Create a run from a user idea, list runs, fetch a run's detail.</td><td>REST</td></tr>
+    <tr><td><code>/api/runs/:id/events</code></td><td>Live stream of agent/task status changes and log lines for one run.</td><td>SSE</td></tr>
+    <tr><td><code>/api/agents</code></td><td>Current agent registry, roles, permissions, active assignments.</td><td>REST</td></tr>
+    <tr><td><code>/api/approvals</code></td><td>Pending human-approval items (child-agent requests, protected changes).</td><td>REST</td></tr>
+    <tr><td><code>/api/settings</code></td><td>Local model registry, resource budgets, workspace path and security profile.</td><td>REST</td></tr>
+   </tbody></table>
+   <p class="subtle">The dashboard tabs map directly onto this contract: an <strong>Input</strong> tab posts to <code>/api/runs</code>, an <strong>Agents</strong> tab reads <code>/api/agents</code> and subscribes to <code>/api/runs/:id/events</code>, an <strong>Approvals</strong> tab reads/writes <code>/api/approvals</code>.</p>
+  </section>
+
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">04.5 · Update &amp; version flow</div><h2>How an installed app learns about new versions</h2></div></div>
+   <div class="flow">
+    <div class="node">Administrator imports signed offline update bundle</div><div class="arrow">→</div><div class="node">New version found</div><div class="arrow">→</div><div class="node">User notified in dashboard</div><div class="arrow">→</div><div class="node">Verify, approve and apply locally</div>
+   </div>
+   <ul>
+    <li>The update check is a small, infrequent, anonymous request &mdash; version number in, manifest JSON out.</li>
+    <li>No project data, prompts or generated code ever leaves the machine as part of this check.</li>
+    <li>Updates to the protected kernel ship with release notes and a changelog entry, consistent with the <code>build-manifest.json</code> / <code>CHANGELOG.md</code> contracts from Page 01.</li>
+   </ul>
+  </section>
+
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">04.6 · Security boundary for the service</div><h2>Local does not mean unguarded</h2></div></div>
+   <ul>
+    <li>The service binds to <code>127.0.0.1</code> by default; exposing it on the network is an explicit opt-in, not the default.</li>
+    <li>A locally generated auth token protects the dashboard and API even on a single-user machine.</li>
+    <li>LLM API keys are stored via the OS credential store (Windows Credential Manager / Linux Secret Service) where available, falling back to an encrypted local file.</li>
+    <li>The MERN website never receives API keys, source code, prompts or generated artifacts.</li>
+   </ul>
+  </section>
+  <footer class="page-footer"><div class="sigmark"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="7" y="9" width="34" height="24" rx="3"/><path d="M7 16h34M16 33v6h16v-6"/></svg><span>PACKAGE · INSTALL · RUN LOCALLY</span></div><div class="signature">TWILIOM</div><small>MAA Deployment · Architecture blueprint · Page 04</small></footer>
+ </article>
+
+ <!-- PAGE 5 -->
+ <article class="page" id="flow">
+  <section class="hero">
+   <div class="eyebrow">Page 05 · The complete pipeline, visually</div>
+   <h1>END-TO-END FLOW</h1>
+   <p class="muted">From a public download to a delivered, verified build</p>
+   <p>This page traces one continuous path: a person finds the website, installs the app, opens the local dashboard, types an idea, and watches the agent hierarchy work until a reviewable result comes back. Each stage below is a real contract described earlier in this document; here they are connected into a single graph.</p>
+  </section>
+
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">05.1 · Stage A — Distribution</div><h2>Website to installed service</h2></div></div>
+   <div class="flow">
+    <div class="node">MERN website<br><small>download page</small></div><div class="arrow">→</div><div class="node">OS installer<br><small>Windows / Linux</small></div><div class="arrow">→</div><div class="node">Background service<br><small>auto-start on boot</small></div><div class="arrow">→</div><div class="node">Local URL live<br><small>127.0.0.1:8787</small></div>
+   </div>
+  </section>
+
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">05.2 · Stage B — Intake</div><h2>Dashboard to a validated run</h2></div></div>
+   <div class="flow">
+    <div class="node">User opens Input tab</div><div class="arrow">→</div><div class="node">Idea + constraints submitted</div><div class="arrow">→</div><div class="node">Run created<br><small>RUN-000NNN</small></div><div class="arrow">→</div><div class="node">TOA01 activated</div>
+   </div>
+  </section>
+
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">05.3 · Stage C — Orchestration graph</div><h2>Agent hierarchy, drawn as a tree</h2></div></div>
+   <p>This is the graph the live dashboard renders in real time: a root orchestrator, a preprocessor that builds the plan, a layer of bounded workers running in parallel, and child agents spawned only with explicit approval.</p>
+   <div class="orgchart">
+    <ul>
+     <li>
+      <div class="gnode running"><b>TOA01</b><small>Orchestrator</small></div>
+      <ul>
+       <li>
+        <div class="gnode running"><b>TPA01</b><small>Preprocessor / planner</small></div>
+        <ul>
+         <li><div class="gnode completed"><b>TWA_RESEARCH</b><small>Reference &amp; spec research</small></div></li>
+         <li>
+          <div class="gnode running"><b>TWA_BUILD</b><small>Generation / integration</small></div>
+          <ul>
+           <li><div class="gnode queued"><b>CH01</b><small>Child agent<br>(approved subtask)</small></div></li>
+          </ul>
+         </li>
+         <li><div class="gnode blocked"><b>TWA_QA</b><small>Validation &amp; acceptance</small></div></li>
+        </ul>
+       </li>
+      </ul>
+     </li>
+    </ul>
+   </div>
+   <p class="subtle">Colour meaning: gold border = actively running, green = completed and accepted, orange = blocked pending a bounded retry or human decision. This mirrors the task states defined on Page 02.</p>
+  </section>
+
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">05.4 · Stage D — Verify, correct, integrate</div><h2>The loop that keeps output trustworthy</h2></div></div>
+   <div class="flow">
+    <div class="node">Worker submits artifact</div><div class="arrow">→</div><div class="node">QA engine runs tests</div><div class="arrow">→</div><div class="node">Pass?</div>
+   </div>
+   <div class="flow">
+    <div class="node">Yes → Integration</div><div class="node">No → bounded revision task<br><small>retry budget enforced</small></div>
+   </div>
+   <div class="callout warning">After the retry budget is exhausted, the task is marked <code>BLOCKED</code> and surfaced to the user in the dashboard &mdash; it is never silently retried forever.</div>
+  </section>
+
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">05.5 · Stage E — Delivery</div><h2>From integrated build to user review</h2></div></div>
+   <div class="flow">
+    <div class="node">Build manifest generated</div><div class="arrow">→</div><div class="node">TOA01 final review</div><div class="arrow">→</div><div class="node">Human approval</div><div class="arrow">→</div><div class="node">Git checkpoint committed</div><div class="arrow">→</div><div class="node">Result shown in dashboard</div>
+   </div>
+  </section>
+
+  <section class="section">
+   <div class="section-head"><div><div class="eyebrow">05.6 · Full picture</div><h2>All five stages in one graph</h2></div></div>
+   <div class="flow">
+    <div class="node">A · Distribution</div><div class="arrow">→</div><div class="node">B · Intake</div><div class="arrow">→</div><div class="node">C · Orchestration</div><div class="arrow">→</div><div class="node">D · Verify &amp; correct</div><div class="arrow">→</div><div class="node">E · Delivery</div>
+   </div>
+   <p class="subtle">Page 06 turns this exact graph into an interactive, simulated walk-through: type an idea and watch stages B–D animate with representative agent activity.</p>
+  </section>
+  <footer class="page-footer"><div class="sigmark"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="5"/><circle cx="36" cy="12" r="5"/><circle cx="24" cy="36" r="5"/><path d="M12 17v8l12 6M36 17v8l-12 6"/></svg><span>ONE PATH · FIVE STAGES · ONE GRAPH</span></div><div class="signature">TWILIOM</div><small>End-to-End Flow · Architecture blueprint · Page 05</small></footer>
+ </article>
+
+ <!-- PAGE 6 -->
+ <article class="page" id="demo">
+  <section class="hero">
+   <div class="eyebrow">Page 06 · Interactive mock-up</div>
+   <h1>LIVE DEMO</h1>
+   <p class="muted">Simulated dashboard — nothing here is actually executed</p>
+   <p>Type any idea and press start. The graph below will animate through representative agent states and a scrolling event log, using a fixed, scripted timeline. It demonstrates what the real dashboard's live view will look and feel like once MAA Core exists; it does not call an LLM, run an agent, or write any file.</p>
+  </section>
+  <div class="disclaimer"><strong>Simulation only.</strong> No network calls, no LLM requests, no file or process execution happen on this page. Every status change and log line below comes from a pre-scripted timeline for illustration.</div>
+
+  <section class="section">
+   <div class="workbench">
+    <div class="wb-panel">
+     <h3>Input tab</h3>
+     <p class="subtle">Describe any project idea.</p>
+     <textarea id="ideaInput" placeholder="e.g. A cozy 2D fishing game with a day/night cycle and a small town to upgrade...">A small 3D survival island prototype with an interactive apple tree.</textarea>
+     <select id="domainSelect">
+      <option value="game">Domain: Game Development</option>
+      <option value="software">Domain: Software Engineering</option>
+      <option value="data">Domain: Data Engineering</option>
+     </select>
+     <div style="display:flex;gap:10px;margin-top:8px">
+      <button class="btn" style="flex:1" onclick="startDemo()">▶ Start simulated build</button>
+      <button class="btn secondary" style="flex:1" onclick="resetDemo()">Reset</button>
+     </div>
+     <h4>Run status</h4>
+     <p class="subtle" id="runLabel">No run started yet.</p>
+     <div class="bigbar"><span id="bigbarFill"></span></div>
+     <p class="subtle" id="bigbarLabel">0% complete</p>
+    </div>
+
+    <div class="wb-panel">
+     <h3>Live agent graph</h3>
+     <div class="orgchart" id="demoGraph">
+      <ul>
+       <li>
+        <div class="gnode" id="node-TOA01"><b>TOA01</b><small>Orchestrator</small><div class="badge b-queued" id="badge-TOA01">Queued</div></div>
+        <ul>
+         <li>
+          <div class="gnode" id="node-TPA01"><b>TPA01</b><small>Preprocessor</small><div class="badge b-queued" id="badge-TPA01">Queued</div></div>
+          <ul>
+           <li><div class="gnode" id="node-TWA_RESEARCH"><b>TWA_RESEARCH</b><small>Reference research</small><div class="badge b-queued" id="badge-TWA_RESEARCH">Queued</div></div></li>
+           <li>
+            <div class="gnode" id="node-TWA_BUILD"><b>TWA_BUILD</b><small>Generation</small><div class="badge b-queued" id="badge-TWA_BUILD">Queued</div></div>
+            <ul>
+             <li><div class="gnode" id="node-CH01"><b>CH01</b><small>Child agent</small><div class="badge b-queued" id="badge-CH01">Queued</div></div></li>
+            </ul>
+           </li>
+           <li><div class="gnode" id="node-TWA_QA"><b>TWA_QA</b><small>Validation</small><div class="badge b-queued" id="badge-TWA_QA">Queued</div></div></li>
+          </ul>
+         </li>
+        </ul>
+       </li>
+      </ul>
+     </div>
+     <h4>Live event log</h4>
+     <div class="console" id="demoConsole"><div class="ln">Idle. Press "Start simulated build" to begin.</div></div>
+    </div>
+   </div>
+  </section>
+  <footer class="page-footer"><div class="sigmark"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 38 18 20l8 12 6-9 8 15"/><circle cx="8" cy="38" r="2"/><circle cx="18" cy="20" r="2"/><circle cx="26" cy="32" r="2"/><circle cx="32" cy="23" r="2"/><circle cx="40" cy="38" r="2"/></svg><span>SIMULATED VIEW · NO EXECUTION</span></div><div class="signature">TWILIOM</div><small>Live Demo · Architecture blueprint · Page 06</small></footer>
+ </article>
+ 
+<!-- PAGE 07: VISION, TEAM, GOVERNANCE -->
+<article class="page" id="vision">
+<section class="hero"><div class="eyebrow">Page 07 · Product constitution</div><h1>MAA</h1><p class="muted">A domain-neutral, self-developed autonomous engineering and execution platform.</p><p>MAA is the product name. It has no fixed expansion. It coordinates specialist agents that research, plan, build, test, secure, optimise, document and deliver work inside a controlled local environment.</p><span class="pill">From-scratch intelligence</span><span class="pill">Offline-first</span><span class="pill">Human-governed autonomy</span></section>
+<div class="callout"><strong>Non-negotiable direction:</strong> MAA's proprietary models and agents are trained from randomly initialised weights. No pretrained foundation-model weights, hosted LLM inference APIs or external model dependency is part of the intended production intelligence stack. Standard frameworks, compilers, numerical libraries, databases and deterministic developer tools remain permitted.</div>
+<section class="section"><div class="eyebrow">07.1 · Mission and product boundary</div><h2>What MAA must become</h2><div class="grid"><div class="card third"><h3>Understand</h3><p>Convert a goal into requirements, constraints, acceptance criteria, architecture and measurable outcomes.</p></div><div class="card third"><h3>Engineer</h3><p>Produce code across supported programming languages, tests, documentation, configuration and deployment artefacts.</p></div><div class="card third"><h3>Verify</h3><p>Prove correctness, complexity, security, performance and reproducibility before promoting an output.</p></div><div class="card third"><h3>Coordinate</h3><p>Schedule specialised agents, enforce dependencies, manage approvals and resolve conflicts.</p></div><div class="card third"><h3>Improve</h3><p>Learn from approved evaluation data and controlled training cycles without modifying its own safety boundary.</p></div><div class="card third"><h3>Account</h3><p>Maintain a traceable record for every created or modified file, decision, test, permission and release.</p></div></div></section>
+<section class="section"><div class="eyebrow">07.2 · Founding team</div><h2>Ownership and responsibility model</h2><p>Ownership is reorganised around accountable systems rather than broad overlapping titles. The founder retains final authority over architecture, model direction, security policy and emergency operations.</p><div class="card"><h3>Shreyansh Tiwari — Founder & Chief Architect / AI Engineering Lead</h3><ul><li>Owns product vision, architecture standards, MAA-BOOT, MAA Core design and technical prioritisation.</li><li>Leads proprietary model architecture, random-weight initialisation, pretraining, supervised learning, RL environments, reward design and evaluation.</li><li>Owns orchestration policy, agent lifecycle, execution runtime, model integration, optimisation strategy and release engineering.</li><li>Acts as system owner and highest-privilege security administrator; may suspend agents, revoke privileges, isolate workspaces, disable model-serving/training engines and initiate recovery.</li><li>Approves changes to kernel, RBAC, security boundaries, cryptographic policy, model governance and production release.</li></ul></div><div class="card"><h3>Ankita — Chief Data & Product Engineering Lead</h3><ul><li>Owns the Data Engine: ingestion from approved offline sources, parsing, cleaning, deduplication, labelling, dataset validation, versioning, lineage and retention.</li><li>Owns data contracts, feature pipelines, training/evaluation dataset preparation and data-quality dashboards.</li><li>Leads product-facing APIs, dashboard/frontend engineering, developer experience and integration contracts.</li><li>Contributes to deterministic code tooling, test automation, documentation pipelines and product acceptance.</li><li>Cannot grant herself elevated permissions or alter protected security policy; access is scoped by role and task.</li></ul></div><div class="card"><h3>Alok — Research & Technical Intelligence Lead</h3><ul><li>Owns the Research Engine: technical literature review, algorithm surveys, language/toolchain research, threat research and feasibility studies.</li><li>Defines benchmark methodology, evaluation protocols, candidate architectures, DSA curricula and research-backed task specifications.</li><li>Produces evidence-backed comparisons, proof-of-concept results, risk registers and implementation recommendations.</li><li>Tracks research provenance and permitted use of material; flags licensing, privacy and data contamination risks.</li><li>Does not approve production security exceptions or modify the protected kernel.</li></ul></div></section>
+<section class="section"><h2>Decision rights and collaboration</h2><table><tr><th>Area</th><th>Accountable owner</th><th>Required collaboration / approval</th></tr><tr><td>Product vision and architecture</td><td>Shreyansh</td><td>Alok research input; Ankita feasibility and product input</td></tr><tr><td>Data engine and dataset lineage</td><td>Ankita</td><td>Alok defines research/evaluation needs; Shreyansh approves model data policy</td></tr><tr><td>Research engine and benchmarks</td><td>Alok</td><td>Shreyansh selects technical direction; Ankita validates data feasibility</td></tr><tr><td>Model design and training</td><td>Shreyansh</td><td>Ankita prepares governed datasets; Alok supplies research and evaluation design</td></tr><tr><td>Security policy and emergency stop</td><td>Shreyansh</td><td>Independent review and evidence required for material changes</td></tr><tr><td>Product UI/API</td><td>Ankita</td><td>Shreyansh approves architecture contracts</td></tr><tr><td>Release approval</td><td>Shreyansh</td><td>QA evidence and security sign-off; relevant owner confirms readiness</td></tr></table><p class="muted">Team availability remains compatible with primary employment. No employer time, confidential data, credentials, devices or intellectual property may be used for MAA work without explicit legal authorisation. Equity, compensation, IP assignment, confidentiality, exit and dispute terms require a separate written founders' agreement.</p></section>
+</article>
+
+<!-- PAGE 08: MODEL LAB -->
+<article class="page" id="models">
+<section class="hero"><div class="eyebrow">Page 08 · Proprietary intelligence</div><h1>MODEL LAB</h1><p class="muted">Build and train the intelligence stack from random initial weights.</p><p>MAA will not depend on pretrained foundation-model weights or external inference services. The team must build a staged learning programme, beginning with narrow capabilities and measurable benchmarks rather than attempting to recreate a frontier general-purpose LLM immediately.</p></section>
+<section class="section"><h2>08.1 · Model development principles</h2><ul><li>All proprietary neural models start from random initialisation. No pretrained checkpoint, adapter, embedding model or teacher model may be silently imported.</li><li>Use open-source training frameworks and mathematical libraries as implementation tools, not as pretrained intelligence.</li><li>Every dataset needs provenance, licence/permission, collection date, source class, transformations, exclusions and version hashes.</li><li>Separate training, validation, test and red-team sets. Prevent leakage between them.</li><li>Record model architecture, code commit, seed, hyperparameters, data version, hardware, training duration, metrics and checkpoint hashes.</li><li>Models are promoted only after independent evaluation, security testing and human approval.</li></ul></section>
+<section class="section"><h2>08.2 · Proposed model families</h2><table><tr><th>Model family</th><th>Purpose</th><th>Initial scope</th><th>Evaluation</th></tr><tr><td>Language understanding / instruction model</td><td>Interpret requirements, source code and structured instructions.</td><td>Small domain-specific language model; narrow context and controlled vocabulary initially.</td><td>Intent accuracy, exact-match, calibration, hallucination rate.</td></tr><tr><td>Planning and orchestration policy</td><td>Choose task decomposition, dependencies and agent assignments.</td><td>Deterministic planner first; learned ranking/policy later.</td><td>Plan validity, completion rate, cost, recovery rate.</td></tr><tr><td>Code generation model</td><td>Generate code, patches, tests and structured diffs.</td><td>Language-by-language training curriculum.</td><td>Compilation, unit tests, hidden tests, pass@k, security.</td></tr><tr><td>Code analysis model</td><td>Explain code, identify defects, infer interfaces and review diffs.</td><td>Static analysis plus learned classification/ranking.</td><td>Precision, recall, false-positive rate, defect detection.</td></tr><tr><td>Optimisation model</td><td>Suggest algorithm/data-structure or performance improvements.</td><td>Benchmark-driven candidate ranking; no unsupported speed claims.</td><td>Measured runtime, memory, correctness preservation.</td></tr><tr><td>Security analysis model</td><td>Classify suspicious changes, threats and risky behaviours.</td><td>Defence-in-depth with deterministic policy enforcement.</td><td>Detection, false negatives, false positives, adversarial robustness.</td></tr><tr><td>Retrieval / memory models</td><td>Index approved project knowledge and retrieve relevant evidence.</td><td>Local indexing and task-scoped retrieval.</td><td>Recall@k, precision@k, citation correctness.</td></tr></table></section>
+<section class="section"><h2>08.3 · Training pipeline</h2><div class="flow"><div class="flow-step">Approved corpus & provenance</div><div class="flow-step">Deduplication, filtering & safety review</div><div class="flow-step">Tokenisation / representation</div><div class="flow-step">Random initialisation</div><div class="flow-step">Self-supervised pretraining</div><div class="flow-step">Task-specific supervised training</div><div class="flow-step">Preference / ranking / RL experiments</div><div class="flow-step">Independent evaluation & red-team</div><div class="flow-step">Signed model registry promotion</div></div><p>RL is not a substitute for basic supervised capability. Reward functions must not reward test leakage, insecure shortcuts, unnecessary code volume or merely plausible explanations. Use sandboxed environments and hidden tests.</p></section>
+<section class="section"><h2>08.4 · DSA and multi-language coding intelligence</h2><p>DSA is a foundational reasoning curriculum for the coding agents. It is not enough to memorise algorithms: agents must select appropriate structures, justify trade-offs, prove invariants where practical and benchmark real implementations.</p><div class="grid"><div class="card third"><h3>Foundations</h3><p>Arrays, strings, linked lists, stacks, queues, hash tables, sets, heaps, trees, tries, graphs and disjoint sets.</p></div><div class="card third"><h3>Algorithms</h3><p>Sorting, searching, recursion, backtracking, greedy methods, dynamic programming, graph traversal, shortest paths and string algorithms.</p></div><div class="card third"><h3>Analysis</h3><p>Asymptotic analysis, amortised analysis, best/average/worst cases, memory complexity and practical profiling.</p></div></div><h3>Language coverage strategy</h3><p>Build language packs around grammar, compiler/interpreter behaviour, type systems, standard libraries, idioms, build tools, test frameworks and secure coding rules. Start with a deliberately selected first cohort, then expand through a conformance suite. Candidate languages include Python, JavaScript/TypeScript, Java, C, C++, C#, Go, Rust, SQL, Bash and other languages as the dataset and evaluation capacity mature.</p><p>For each language, require parse/format, compile or interpreter checks, dependency resolution, unit tests, static analysis, security scans and runtime benchmarks. Never claim support merely because the model can emit text that resembles the language.</p></section>
+<section class="section"><h2>08.5 · Optimisation and delivery contract</h2><table><tr><th>Dimension</th><th>Required agent behaviour</th><th>Evidence required</th></tr><tr><td>Correctness</td><td>Preserve specified behaviour and edge cases.</td><td>Unit, integration, property and regression tests.</td></tr><tr><td>Time complexity</td><td>State expected Big-O and identify input-size assumptions.</td><td>Algorithm explanation and benchmark curves.</td></tr><tr><td>Space complexity</td><td>Account for auxiliary memory, allocations and data copies.</td><td>Analysis plus memory profiling where relevant.</td></tr><tr><td>Performance</td><td>Profile before changing; optimise measured bottlenecks.</td><td>Baseline vs candidate benchmark, same hardware and dataset.</td></tr><tr><td>Security</td><td>Threat-model input, output, dependencies and trust boundaries.</td><td>Static/dynamic scans, tests and review record.</td></tr><tr><td>Documentation</td><td>Document purpose, interfaces, assumptions, examples and limitations.</td><td>Docs build, API/schema references and file manifest.</td></tr><tr><td>Delivery speed</td><td>Parallelise independent tasks, cache safely and avoid unnecessary work.</td><td>Task timing, critical path and resource metrics.</td></tr></table><div class="callout"><strong>Acceptance rule:</strong> faster output is not an optimisation if correctness, security, maintainability or required documentation regresses. Every optimisation must be measured against a reproducible baseline.</div></section>
+</article>
+
+<!-- PAGE 09: REQUIRED ENGINES -->
+<article class="page" id="engines">
+<section class="hero"><div class="eyebrow">Page 09 · Build inventory</div><h1>REQUIRED ENGINES</h1><p class="muted">The systems MAA needs in order to operate as a reliable autonomous engineering platform.</p><p>This is the engine catalogue and dependency map. “Engine” means a bounded subsystem with a defined contract; it does not imply every subsystem must be a separate process or microservice.</p></section>
+<section class="section"><h2>09.1 · Core control-plane engines</h2><table><tr><th>Engine</th><th>Responsibility</th><th>Inputs → outputs</th><th>Priority</th></tr><tr><td>Kernel & Policy Engine</td><td>Trusted boot, policy evaluation, invariant enforcement, safe defaults.</td><td>Signed policy/config → allow/deny decisions and policy evidence.</td><td>P0 · first</td></tr><tr><td>Identity & RBAC Engine</td><td>Human/agent identities, roles, permissions, scopes, session control.</td><td>Identity + requested action → scoped authorisation decision.</td><td>P0</td></tr><tr><td>Agent Registry & Lifecycle Engine</td><td>Register, version, start, pause, revoke and retire agents.</td><td>Agent manifest → validated agent identity/state.</td><td>P0</td></tr><tr><td>Task & DAG Engine</td><td>Task decomposition, dependency graph, scheduling and state transitions.</td><td>Requirements + constraints → validated task graph.</td><td>P0</td></tr><tr><td>Orchestration Engine</td><td>TOA01/TPA01 coordination, delegation, conflict resolution.</td><td>Task graph + agent capabilities → execution plan.</td><td>P0</td></tr><tr><td>Execution & Sandbox Engine</td><td>Isolated processes, filesystem mounts, resource limits, cancellation.</td><td>Approved task + tool profile → contained execution and evidence.</td><td>P0</td></tr><tr><td>Communication Engine</td><td>Typed messages, handoffs, correlation and append-only history.</td><td>Message envelope → validated, authorised delivery.</td><td>P0</td></tr><tr><td>State & Recovery Engine</td><td>Durable state, checkpointing, rollback and crash recovery.</td><td>Events + snapshots → recoverable authoritative state.</td><td>P0</td></tr><tr><td>Artifact & File Ledger Engine</td><td>Track all created/changed files, hashes, ownership and purpose.</td><td>Filesystem events + task context → signed artifact records.</td><td>P0</td></tr><tr><td>Audit & Observability Engine</td><td>Logs, traces, metrics, security events and audit integrity.</td><td>Runtime events → searchable, tamper-evident records.</td><td>P0</td></tr></table></section>
+<section class="section"><h2>09.2 · Intelligence and engineering engines</h2><table><tr><th>Engine</th><th>Responsibility</th><th>Inputs → outputs</th><th>Priority</th></tr><tr><td>Model Training Engine</td><td>Reproducible pretraining, fine-task training from scratch, evaluation and checkpointing.</td><td>Approved dataset + training spec → model artefacts and metrics.</td><td>P1</td></tr><tr><td>Inference Runtime Engine</td><td>Serve only approved locally trained models with bounded resource use.</td><td>Model + structured request → validated response.</td><td>P1</td></tr><tr><td>Research Engine</td><td>Research papers, algorithms, tools, threats and technical feasibility.</td><td>Research brief + approved offline corpus → cited research dossier.</td><td>P1</td></tr><tr><td>Data Engine</td><td>Collect from approved sources, clean, label, version and govern datasets.</td><td>Permitted raw data → validated, lineage-aware dataset.</td><td>P1</td></tr><tr><td>DSA Reasoning Engine</td><td>Algorithm selection, invariants, complexity analysis and data-structure reasoning.</td><td>Problem + constraints → candidate solution and complexity proof.</td><td>P1</td></tr><tr><td>Language Intelligence Engine</td><td>Language-specific syntax, semantics, tooling and conformance.</td><td>Language pack + task → compilable/testable implementation.</td><td>P1</td></tr><tr><td>Code Generation & Patch Engine</td><td>Generate files and minimal diffs under task contracts.</td><td>Specification + approved context → patch and file records.</td><td>P1</td></tr><tr><td>Code Review & Static Analysis Engine</td><td>Inspect code, type errors, defects, unsafe patterns and maintainability.</td><td>Diff + rules → findings with locations and severity.</td><td>P1</td></tr><tr><td>Test & QA Engine</td><td>Unit, integration, property, regression, acceptance and fuzz tests.</td><td>Build + test plan → evidence and pass/fail report.</td><td>P1</td></tr><tr><td>Performance & Complexity Engine</td><td>Profile runtime/memory and validate algorithmic claims.</td><td>Baseline + candidate → benchmark and complexity report.</td><td>P1</td></tr><tr><td>Security Analysis Engine</td><td>Threat detection, SAST, dependency and configuration analysis.</td><td>Code/build/events → findings and containment recommendations.</td><td>P1</td></tr><tr><td>Documentation Engine</td><td>Generate and validate technical docs, API references and change records.</td><td>Source/schema/test evidence → versioned documentation.</td><td>P1</td></tr></table></section>
+<section class="section"><h2>09.3 · Governance, delivery and domain engines</h2><table><tr><th>Engine</th><th>Responsibility</th><th>Priority</th></tr><tr><td>Approval & Human Control Engine</td><td>Approval inbox, two-person review options, emergency stop and privileged actions.</td><td>P0</td></tr><tr><td>Secrets & Key Management Engine</td><td>Local credential storage, key rotation, access mediation and redaction.</td><td>P0</td></tr><tr><td>Network Guard Engine</td><td>Default-deny egress, deny inbound exposure, controlled transfer gateway.</td><td>P0</td></tr><tr><td>Defence & Recovery Engine</td><td>Layered controls, detection, isolation, restore and integrity verification.</td><td>P0</td></tr><tr><td>Supply Chain & Provenance Engine</td><td>Dependency allowlists, hashes, licences, SBOM and signed packages.</td><td>P1</td></tr><tr><td>Integration & Release Engine</td><td>Merge approved components, build reproducibly and package releases.</td><td>P1</td></tr><tr><td>Resource & Scheduling Engine</td><td>CPU/GPU/RAM/disk quotas, concurrency, priorities and admission control.</td><td>P1</td></tr><tr><td>Memory & Knowledge Engine</td><td>Project facts, decisions, task context and approved retrieval.</td><td>P1</td></tr><tr><td>Domain Pack Engine</td><td>Load domain-specific workflows, agents, schemas and test suites.</td><td>P2</td></tr><tr><td>Game Development Engines</td><td>GDB, Research-to-Asset, Object Behaviour and Visual Fidelity subsystems.</td><td>P2</td></tr></table></section>
+<section class="section"><h2>09.4 · Dependency and build order</h2><ol><li><strong>Secure seed:</strong> kernel, policy, identity, local storage, audit, sandbox and emergency stop.</li><li><strong>Control plane:</strong> agent registry, task/DAG, communication, state/recovery and approval.</li><li><strong>Deterministic engineering:</strong> file ledger, tool runner, language toolchains, static checks, tests and documentation.</li><li><strong>Data and research:</strong> offline corpus ingestion, provenance, dataset governance and benchmark suite.</li><li><strong>Model lab:</strong> small from-scratch models, reproducible training, inference runtime and evaluation.</li><li><strong>Autonomous coding:</strong> constrained code generation, repair loops, DSA and language packs.</li><li><strong>Domain packs:</strong> first complete vertical slice, then expand based on measured capability.</li></ol><div class="callout"><strong>Build principle:</strong> Deterministic controls must remain authoritative. A learned model may recommend an action, but policy, permissions, sandboxing and approval engines decide whether it can execute.</div></section>
+</article>
+
+<!-- PAGE 10: SECURITY -->
+<article class="page" id="security">
+<section class="hero"><div class="eyebrow">Page 10 · Zero-trust security architecture</div><h1>SECURITY & CONTROL</h1><p class="muted">Offline by default, least privilege, layered defence and recoverable operations.</p><p>Security is enforced outside the model. No agent, including TOA01, may override the trusted kernel, RBAC engine, network guard, audit ledger or emergency control plane.</p></section>
+<section class="section"><h2>10.1 · Onion-ring defence architecture</h2><p>Use multiple independent defensive layers. Encryption is only one control; it does not replace isolation, authentication, monitoring or recovery. The proposed “40% damage” trigger is implemented as measurable indicators rather than an assumed physical percentage of firewall damage.</p><div class="grid"><div class="card third"><h3>Ring 0 — Physical & boot trust</h3><p>Device encryption, secure boot where supported, firmware updates, OS hardening, restricted physical access and recovery-key custody.</p></div><div class="card third"><h3>Ring 1 — Host boundary</h3><p>Host firewall, deny-by-default inbound rules, hardened service accounts, process isolation and endpoint protection.</p></div><div class="card third"><h3>Ring 2 — Network isolation</h3><p>No egress by default, loopback-only control interface, no bridge to public networks, controlled transfer station and DNS restrictions.</p></div><div class="card third"><h3>Ring 3 — Identity & privilege</h3><p>MFA for privileged human access, short-lived sessions, RBAC, scoped capabilities, approval gates and separation of duties.</p></div><div class="card third"><h3>Ring 4 — Workload sandbox</h3><p>Per-task filesystem namespace, read-only mounts, syscall restrictions, CPU/RAM/time quotas, no host secrets and disposable execution.</p></div><div class="card third"><h3>Ring 5 — Application & model</h3><p>Input validation, schema enforcement, prompt-injection resistance, signed manifests, model registry controls and output verification.</p></div><div class="card third"><h3>Ring 6 — Data & cryptography</h3><p>Encryption at rest, authenticated encryption in transit where an approved transfer exists, key separation, rotation and integrity checks.</p></div><div class="card third"><h3>Ring 7 — Detection & recovery</h3><p>Append-only audit, anomaly detection, immutable backups, known-good images, rollback and recovery drills.</p></div></div></section>
+<section class="section"><h2>10.2 · Escalation thresholds and self-healing</h2><table><tr><th>Severity</th><th>Example trigger</th><th>Automatic response</th><th>Human response</th></tr><tr><td>Normal</td><td>Expected activity; no policy violation.</td><td>Continue, log and monitor.</td><td>Routine review.</td></tr><tr><td>Guarded</td><td>Repeated denied access, unusual file writes, integrity warning or suspicious process.</td><td>Throttle task, increase telemetry, quarantine affected workspace.</td><td>Review evidence and approve continuation.</td></tr><tr><td>High</td><td>Critical control tampering, privilege escalation attempt, unexplained audit gap, malicious payload indicator or multiple correlated anomalies.</td><td>Stop affected agents, revoke task tokens, block relevant paths and isolate the workload.</td><td>Security incident review; explicit restart approval.</td></tr><tr><td>Critical</td><td>Confirmed compromise of a trusted boundary, key exposure, audit integrity failure or host-level compromise indicator.</td><td>Global emergency stop, isolate host/network, freeze writes, preserve forensic evidence and switch to recovery mode.</td><td>Founder/security administrator leads restore from verified known-good state.</td></tr></table><p>The “40%” concept becomes a configurable composite risk score based on verified signals: control integrity, unauthorised changes, privilege anomalies, network policy violations, audit gaps and endpoint alerts. Crossing a threshold escalates to the next defensive posture. A threshold is not proof of compromise; it is a trigger for containment and investigation.</p><p>Self-healing may restore signed configuration, rotate/revoke credentials, restart a known-good service or rebuild a disposable sandbox. It must never auto-authorise a new root certificate, weaken policy, overwrite forensic evidence or restore an unverified binary.</p></section>
+<section class="section"><h2>10.3 · RBAC and authority hierarchy</h2><table><tr><th>Role</th><th>Capabilities</th><th>Restrictions</th></tr><tr><td>Founder / Super Administrator</td><td>Full administrative control, grant/revoke roles, stop engines, isolate host, approve recovery and policy changes.</td><td>Actions are strongly authenticated and audited; emergency actions cannot erase their own audit record.</td></tr><tr><td>Security Administrator (delegated)</td><td>Operate approved security controls, review alerts and execute delegated containment.</td><td>Cannot silently grant self super-admin or alter founder ownership.</td></tr><tr><td>Project Administrator</td><td>Manage projects, agent assignments, workspaces and project-level approvals.</td><td>No host, key-management or kernel-level authority by default.</td></tr><tr><td>Engineer / Reviewer</td><td>Read assigned project, review diffs, run approved tests and approve scoped changes.</td><td>No global privilege, no secrets by default.</td></tr><tr><td>Researcher / Data Steward</td><td>Access approved research/data workspaces and metadata.</td><td>Cannot export restricted data or modify policy.</td></tr><tr><td>Agent Runtime</td><td>Task-specific capabilities and workspace paths only.</td><td>No interactive login, no privilege escalation, no unrestricted network or host access.</td></tr><tr><td>Auditor / Read-only</td><td>Read logs, manifests, reports and policy history.</td><td>No modification or execution rights.</td></tr></table><p>Use deny-by-default, explicit grants, scoped resources, time-limited elevation, periodic access review and separation of duties for high-risk changes. The founder's emergency authority must be implemented through a separate trusted control path, not a model instruction.</p></section>
+<section class="section"><h2>10.4 · Emergency controls</h2><ul><li><strong>STOP ALL:</strong> stop task admission, cancel running agents, revoke ephemeral tokens and block new tool execution.</li><li><strong>ENGINE STOP:</strong> independently disable model inference, model training, orchestration, network transfer or a selected subsystem.</li><li><strong>ISOLATE:</strong> disconnect approved network interfaces, freeze cross-workspace transfer and quarantine affected workspaces.</li><li><strong>READ-ONLY FORENSICS:</strong> preserve logs, file hashes, process metadata and incident timeline.</li><li><strong>RECOVER:</strong> restore signed known-good components, rotate secrets, verify integrity and run independent tests before restart.</li></ul><p>Emergency stop must remain available even if the model runtime is crashed, malicious or unavailable. Provide an OS-level service stop and a protected local control interface.</p></section>
+<section class="section"><h2>10.5 · Offline-only and sandbox rules</h2><ul><li>Default-deny inbound and outbound network access at OS/firewall level, not merely in agent prompts.</li><li>Bind the dashboard to 127.0.0.1; do not expose it on a LAN interface by default.</li><li>Agents cannot use browsers, package managers, remote APIs, cloud storage, email, chat or external inference unless a founder-approved, time-bounded exception is recorded.</li><li>Move data between machines only through a controlled transfer workflow: quarantine, malware scan, file-type validation, hash, provenance, approval and audit.</li><li>Use offline dependency mirrors and signed packages. If an update is required, an authorised human imports and verifies the update bundle.</li><li>Separate host, trusted kernel, project workspace, training data, model artefacts and release workspace.</li></ul><p class="muted">Strict offline operation means the platform cannot autonomously fetch new research, packages or remote updates. Research and data acquisition must occur through an explicitly governed import process. This is a deliberate security/product trade-off.</p></section>
+<section class="section"><h2>10.6 · SDLC, AI lifecycle and cyber security gates</h2><ol><li>Requirements and threat modelling: assets, trust boundaries, abuse cases, data classes and acceptance criteria.</li><li>Architecture and secure design review: data flows, identity, cryptography, sandbox and failure modes.</li><li>Implementation: code review, protected branches, secret scanning and dependency policy.</li><li>Verification: unit/integration/property/fuzz tests, SAST, DAST where applicable, dependency and container scanning.</li><li>AI/model lifecycle: dataset governance, leakage checks, model evaluation, adversarial tests, bias/robustness review and signed model promotion.</li><li>Release: reproducible build, SBOM, licence report, signed artefacts, release approval and rollback plan.</li><li>Operations: monitoring, patch governance, incident response, recovery tests and post-incident review.</li></ol></section>
+</article>
+
+<!-- PAGE 11: PROJECT STRUCTURE -->
+<article class="page" id="structure">
+<section class="hero"><div class="eyebrow">Page 11 · Repository blueprint</div><h1>PROJECT ROOT STRUCTURE</h1><p class="muted">A modular monolith first, with strict boundaries and a path to independently deployable services.</p><p>The tree below is the proposed MAA repository root. Keep the trusted kernel small and separately protected. Generated work must begin in disposable workspaces and cannot write directly into protected source directories.</p></section>
+<section class="section"><h2>11.1 · Root directory</h2><pre class="tree">maa/
+├── README.md
+├── LICENSE
+├── NOTICE.md
+├── pyproject.toml
+├── uv.lock
+├── .gitignore
+├── .gitattributes
+├── .editorconfig
+├── .pre-commit-config.yaml
+├── SECURITY.md
+├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md
+├── CHANGELOG.md
+├── VERSION
+├── Makefile
+├── config/
+├── policies/
+├── docs/
+├── apps/
+├── packages/
+├── engines/
+├── agents/
+├── domain_packs/
+├── model_lab/
+├── data_governance/
+├── schemas/
+├── migrations/
+├── tools/
+├── scripts/
+├── tests/
+├── benchmarks/
+├── threat_models/
+├── sandbox_profiles/
+├── release/
+├── infra/
+├── local_state/              # runtime-created; encrypted/restricted; never commit
+├── workspaces/               # disposable per-task workspaces; never trusted
+├── artifacts/                # generated outputs and manifests; policy-controlled
+└── .github/                  # CI definitions only; no secrets</pre></section>
+<section class="section"><h2>11.2 · Directory and file responsibilities</h2><table><tr><th>Path</th><th>What it contains</th></tr><tr><td><code>config/</code></td><td>Validated defaults: runtime.yaml, resource_limits.yaml, logging.yaml, storage.yaml, feature_flags.yaml and example-only configuration. No real secrets.</td></tr><tr><td><code>policies/</code></td><td>Versioned policy-as-code: rbac.yaml, tool_allowlist.yaml, filesystem_rules.yaml, network_default_deny.yaml, approval_matrix.yaml, retention.yaml and emergency_controls.yaml. Signed release copies are read-only to agents.</td></tr><tr><td><code>docs/architecture/</code></td><td>System context, component diagrams, data-flow diagrams, threat boundaries and engine contracts.</td></tr><tr><td><code>docs/adr/</code></td><td>Architecture Decision Records such as ADR-0001-modular-monolith.md, ADR-0002-offline-first.md and ADR-0003-from-scratch-model-policy.md.</td></tr><tr><td><code>docs/security/</code></td><td>Threat model, incident response, secure coding standard, recovery runbooks, key management and security test results.</td></tr><tr><td><code>docs/engines/</code></td><td>One specification per engine: purpose, owner, API, schemas, state, permissions, dependencies, failure modes, metrics and acceptance criteria.</td></tr><tr><td><code>apps/maa_api/</code></td><td>FastAPI application, route registration, request/response models, authentication middleware and local-only server configuration.</td></tr><tr><td><code>apps/maa_dashboard/</code></td><td>React UI, pages, components, state, API client, approval screens, audit viewer and accessibility tests.</td></tr><tr><td><code>packages/contracts/</code></td><td>Shared Pydantic/JSON schemas for task, agent, event, approval, artifact, model and policy contracts.</td></tr><tr><td><code>packages/common/</code></td><td>Typed IDs, errors, time utilities, hashing, canonical serialisation and shared primitives.</td></tr><tr><td><code>engines/kernel/</code></td><td>Trusted boot, policy loading, invariant checks, safe configuration and process supervision. Protected ownership; generated agents cannot modify it.</td></tr><tr><td><code>engines/identity/</code></td><td>Human/agent identity, RBAC, sessions, capability tokens and authorisation checks.</td></tr><tr><td><code>engines/orchestrator/</code></td><td>TOA01, TPA01, delegation, plan validation, conflict resolution and run coordination.</td></tr><tr><td><code>engines/scheduler/</code></td><td>DAG, dependency resolver, queue, retries, timeouts, cancellation and resource admission.</td></tr><tr><td><code>engines/runtime/</code></td><td>Agent lifecycle, process execution, tool broker, subprocess limits and cancellation.</td></tr><tr><td><code>engines/sandbox/</code></td><td>Workspace creation, namespace/container profiles, mount policy, syscall restrictions and cleanup.</td></tr><tr><td><code>engines/communication/</code></td><td>Message envelopes, event bus, task handoffs, acknowledgements and append-only event history.</td></tr><tr><td><code>engines/state/</code></td><td>Authoritative state machine, persistence, snapshots, recovery and migrations.</td></tr><tr><td><code>engines/artifacts/</code></td><td>File watcher, artifact registry, content hashes, provenance, ownership, version and promotion workflow.</td></tr><tr><td><code>engines/audit/</code></td><td>Structured logs, hash chaining, signed checkpoints, traces, metrics and audit export.</td></tr><tr><td><code>engines/security/</code></td><td>Security monitoring, incident state machine, network guard integration, integrity checks and recovery coordinator.</td></tr><tr><td><code>engines/quality/</code></td><td>Test orchestration, quality gates, acceptance rules, review and release readiness.</td></tr><tr><td><code>engines/complexity/</code></td><td>Complexity reports, benchmark harness, memory profiling and optimisation evidence.</td></tr><tr><td><code>engines/documentation/</code></td><td>Doc generation, API reference, changelog, file-level docs and documentation validation.</td></tr><tr><td><code>engines/secrets/</code></td><td>OS credential-store adapter, key lifecycle, redaction and access audit. No plaintext secrets in repo.</td></tr><tr><td><code>engines/network_guard/</code></td><td>Network policy, deny-by-default controls, transfer approvals and egress event audit.</td></tr><tr><td><code>agents/system/</code></td><td>TOA01/TPA01 definitions, role contracts, prompt/task templates and policy references.</td></tr><tr><td><code>agents/workers/</code></td><td>Research, data, coding, testing, security, performance, documentation and integration worker definitions.</td></tr><tr><td><code>agents/child/</code></td><td>Child-agent templates, depth limits and parent-scope inheritance rules.</td></tr><tr><td><code>domain_packs/</code></td><td>Independent domain contracts, agent rosters, workflows, assets, templates and acceptance suites.</td></tr><tr><td><code>model_lab/</code></td><td>Model architectures, tokenisers, training loops, losses, optimisers, checkpoints, evaluation and experiment tracking.</td></tr><tr><td><code>data_governance/</code></td><td>Dataset manifests, source approvals, licences, lineage, cleaning rules, redaction and retention policy.</td></tr><tr><td><code>schemas/</code></td><td>JSON Schema and versioned schemas for manifests, events, models, policies and task contracts.</td></tr><tr><td><code>migrations/</code></td><td>Database migrations with forward/backward compatibility and migration tests.</td></tr><tr><td><code>tools/</code></td><td>Allowlisted deterministic tools, adapters, compilers, linters, test runners and offline package inspection.</td></tr><tr><td><code>scripts/</code></td><td>Developer setup, local checks, dataset validation, build verification, backup and recovery scripts.</td></tr><tr><td><code>tests/</code></td><td>Unit, integration, contract, property, fuzz, security, permission, recovery and end-to-end tests.</td></tr><tr><td><code>benchmarks/</code></td><td>Versioned datasets, benchmark runners, baseline results and performance regression thresholds.</td></tr><tr><td><code>threat_models/</code></td><td>STRIDE/attack-tree models, trust boundaries, abuse cases and risk register.</td></tr><tr><td><code>sandbox_profiles/</code></td><td>Per-language and per-task profiles: python.toml, node.toml, java.toml, cpp.toml, rust.toml, sql.toml and restricted_default.toml.</td></tr><tr><td><code>release/</code></td><td>Build manifests, SBOM, signatures, release notes, installer definitions and rollback instructions.</td></tr><tr><td><code>infra/</code></td><td>Local service units, Windows service configuration, Linux systemd units, packaging and hardening baselines.</td></tr></table></section>
+<section class="section"><h2>11.3 · Example engine package layout</h2><pre class="tree">engines/artifacts/
+├── __init__.py
+├── api.py                 # public engine contract
+├── service.py             # orchestration logic
+├── models.py              # typed records
+├── repository.py          # persistence adapter
+├── policy.py              # permission checks; delegates to kernel
+├── hashing.py             # content hash and canonicalisation
+├── file_events.py         # create/modify/delete event capture
+├── manifest.py            # artifact manifest generation
+├── provenance.py          # creator/task/source/dependency links
+├── promotion.py           # staged -> reviewed -> accepted
+├── errors.py
+└── tests/
+    ├── test_hashing.py
+    ├── test_provenance.py
+    ├── test_policy.py
+    └── test_recovery.py</pre><p>Every engine should follow a consistent contract: <strong>API, models, service, repository, policy adapter, telemetry, errors, tests and README/specification.</strong> Keep internal implementation private and expose only versioned interfaces.</p></section>
+<section class="section"><h2>11.4 · Mandatory file ledger</h2><p>For every created, modified, renamed or deleted file, write an append-only event containing: artifact ID; canonical path; operation; content hash before/after; byte size; MIME/type; task/run/agent IDs; timestamp; purpose; expected functionality; dependencies; generated-from prompt/spec version; tests and results; security findings; reviewer; approval; and promotion/rollback reference.</p><p>Use filesystem event capture plus explicit tool API records. A watcher alone can miss events or be bypassed; the trusted tool broker and artifact API must record changes, and periodic workspace reconciliation must detect untracked files. Audit records should be hash-chained and checkpointed to a protected location.</p></section>
+</article>
+
+<!-- PAGE 12: LIFECYCLE AND ROADMAP -->
+<article class="page" id="lifecycle">
+<section class="hero"><div class="eyebrow">Page 12 · Delivery discipline</div><h1>SDLC & ROADMAP</h1><p class="muted">A controlled development lifecycle for software, data, models and security.</p></section>
+<section class="section"><h2>12.1 · Unified engineering lifecycle</h2><table><tr><th>Stage</th><th>Required activities</th><th>Exit evidence</th></tr><tr><td>1. Discover</td><td>Problem framing, stakeholder needs, constraints, data classification and success metrics.</td><td>Approved requirement and acceptance criteria.</td></tr><tr><td>2. Research</td><td>Literature, alternatives, DSA options, threat research and feasibility.</td><td>Research dossier with sources/provenance and decision record.</td></tr><tr><td>3. Design</td><td>Architecture, interfaces, data flow, threat model, complexity expectations and test plan.</td><td>Approved design, ADR and task DAG.</td></tr><tr><td>4. Build</td><td>Small diffs, secure coding, schema validation, file ledger and peer review.</td><td>Traceable patch with tests and documentation.</td></tr><tr><td>5. Verify</td><td>Functional, integration, security, performance, complexity, compatibility and AI evaluation.</td><td>Independent test report and benchmark evidence.</td></tr><tr><td>6. Integrate</td><td>Contract checks, dependency validation, merge, reproducible build and SBOM.</td><td>Signed build manifest and release candidate.</td></tr><tr><td>7. Approve</td><td>Risk review, privilege check, licence review and human approval.</td><td>Recorded approval and rollback point.</td></tr><tr><td>8. Operate</td><td>Monitor, patch, backup, recover, investigate and improve.</td><td>Operational metrics, incident records and review actions.</td></tr></table></section>
+<section class="section"><h2>12.2 · Initial 90-day roadmap</h2><div class="grid"><div class="card third"><h3>Days 1–30 · Secure seed</h3><ul><li>Repository, ADRs and architecture contracts.</li><li>Kernel, RBAC, emergency stop and audit ledger.</li><li>Local-only sandbox and default-deny network controls.</li><li>Task/state database and file manifest.</li></ul></div><div class="card third"><h3>Days 31–60 · Control plane</h3><ul><li>Agent registry and TOA01/TPA01.</li><li>DAG scheduler and structured communication.</li><li>Tool broker, approval flow and independent QA.</li><li>Data/research governance skeleton.</li></ul></div><div class="card third"><h3>Days 61–90 · First intelligence slice</h3><ul><li>DSA benchmark corpus and first language pack.</li><li>Small from-scratch model experiments.</li><li>Code generation constrained to a tiny task family.</li><li>Reproducible evaluation and one demonstrable capability.</li></ul></div></div></section>
+<section class="section"><h2>12.3 · Capability gates</h2><ol><li><strong>Gate A — Safe deterministic core:</strong> all permissions enforced outside agents; sandbox escape tests pass; emergency stop works during model/runtime failure.</li><li><strong>Gate B — Traceable generation:</strong> every file event is recorded; independent tests can reject generated output; rollback is demonstrated.</li><li><strong>Gate C — Coding proof:</strong> one language, narrow task family, compilation/tests/security/docs and complexity evidence all pass.</li><li><strong>Gate D — Multi-language expansion:</strong> each new language passes its own conformance and sandbox suite before being declared supported.</li><li><strong>Gate E — Learning loop:</strong> model training is reproducible, data provenance is complete and no evaluation leakage is detected.</li><li><strong>Gate F — Domain pack:</strong> one end-to-end domain workflow produces a reviewable, useful deliverable.</li></ol></section>
+<section class="section"><h2>12.4 · Product and delivery principles</h2><ul><li>Begin as a modular monolith with explicit engine interfaces; avoid premature microservices.</li><li>Keep controller/runtime resource limits separate from the hardware requirements of generated workloads and model training.</li><li>Start with a narrow coding capability and prove it end-to-end before broad language coverage.</li><li>Do not promise “any language”, “perfect security” or “fastest delivery” until conformance and benchmark evidence support those claims.</li><li>Maintain a release checklist, known-issues list, support policy and signed update process.</li><li>Commercial packaging can later include local licence management, domain packs, enterprise deployment and usage-based plans; billing must never influence safety decisions.</li></ul></section>
+<section class="section"><h2>12.5 · Architecture risks and explicit open decisions</h2><table><tr><th>Decision</th><th>Current direction</th><th>Must be validated</th></tr><tr><td>First model scope</td><td>Small from-scratch specialist model.</td><td>Compute, dataset size, training duration and capability baseline.</td></tr><tr><td>First coding language</td><td>Choose one language based on team strength and toolchain availability.</td><td>Benchmark corpus, compiler/test automation and security tooling.</td></tr><tr><td>Sandbox technology</td><td>OS-level isolation; containers or stronger VM isolation where needed.</td><td>Host OS, hardware support, escape testing and usability.</td></tr><tr><td>Cryptographic implementation</td><td>Use vetted standard libraries and OS key stores; do not invent cryptography.</td><td>Threat model, key lifecycle, backup and recovery.</td></tr><tr><td>Game engine</td><td>Keep Godot and Unreal as candidates from the source blueprint.</td><td>Representative visual/performance spike before selection.</td></tr><tr><td>Local packaging</td><td>Native Windows/Linux service with local dashboard.</td><td>Bundler, signing, auto-start, update and rollback mechanism.</td></tr></table><div class="callout"><strong>Reality check:</strong> Training capable code models from scratch is a substantial research and compute undertaking. The architecture supports that direction, but it does not guarantee broad language competence. MAA should earn capability through narrow benchmarks, transparent limitations and staged expansion.</div></section>
+<footer class="page-footer"><div class="signature">TWILIOM · MAA</div><small>Master Architecture Blueprint · Controlled autonomy · Version 1.0 planning baseline</small></footer>
+</article>
+
+</main>

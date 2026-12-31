@@ -1,7 +1,11 @@
 {
   "coder": [
     {"action": "file.read", "under": "workspaces/{task_id}"},
-    {"action": "file.write", "under": "workspaces/{task_id}"}
+    {"action": "file.write", "under": "workspaces/{task_id}"},
+    {"action": "tool.run", "under": "unittest"}
+  ],
+  "validator": [
+    {"action": "tool.run", "under": "accept"}
   ],
   "auditor": [
     {"action": "file.read", "under": "artifacts"}

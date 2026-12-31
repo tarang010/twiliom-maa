@@ -1,7 +1,13 @@
 local_state/
 workspaces/
 artifacts/
+user_plans/
 .env
 __pycache__/
 *.pyc
 .venv/
+venv/
+
+# Collected training data: keep the folder structure (.gitkeep), not the data itself.
+Model_Wise_data/**
+!Model_Wise_data/**/.gitkeep

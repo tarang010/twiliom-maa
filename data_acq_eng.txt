@@ -1,0 +1,96 @@
+create a new folder named as data acquisition engine and there i want you to build an engine with below mentioned thing
+
+ 
+
+"Just as MAA needs sandboxing, RBAC, security controls and model governance, its data engine needs equivalent controls. The quality, diversity, licensing and structure of the data will directly influence the intelligence, reasoning, coding ability and performance of every model.
+MAA Data Acquisition Engine — Requirements
+I would divide it into 12 essential modules.
+#	Module	Key responsibility
+1	Data Discovery	Discover datasets across Hugging Face, GitHub, Kaggle, official repositories, research portals, APIs and direct downloads.
+2	Source Connectors	Support different acquisition methods: APIs, Git, HTTP, archives, cloud storage and dataset repositories.
+3	Licence & Compliance Engine	Check commercial permissions, attribution, redistribution, ShareAlike, NC restrictions and source terms.
+4	Security Sandbox	Download and inspect data in an isolated environment. Prevent malicious files, archive bombs, unsafe scripts and code execution.
+5	RBAC & Approval System	Define who can discover, approve, download, modify, delete or release datasets.
+6	Data Quality Engine	Check completeness, correctness, relevance, language, formatting, noise and data consistency.
+7	Deduplication Engine	Detect exact and near-duplicate records across datasets to reduce training waste and contamination.
+8	Data Classification	Categorise data by model capability: reasoning, planning, coding, optimisation, security, retrieval, etc.
+9	Data Transformation	Convert different formats into standard training formats without losing source information or provenance.
+10	Data Evaluation	Score datasets for quality, diversity, difficulty, complexity and suitability for their intended model.
+11	Versioning & Lineage	Maintain dataset versions, source details, checksums, transformations and complete acquisition history.
+12	Monitoring & Resource Management	Track download progress, failures, storage, bandwidth, resource usage and resumable jobs.
+1. Data must be organised around MAA's model architecture
+The engine should not simply collect random AI datasets. It should build separate, specialised data collections.
+Model category	Data requirements
+Language Understanding	Instructions, conversations, documentation, context understanding
+Reasoning	Multi-step problems, logical deductions, mathematical reasoning
+Planning & Orchestration	Tool-use traces, task decomposition, agent workflows
+Code Generation	Source code, programming problems, code solutions
+Code Analysis	Debugging, code review, error detection, static analysis
+Code Optimisation	Before/after code, performance benchmarks, complexity comparisons
+Security Analysis	Vulnerabilities, secure coding, threat analysis, remediation
+Retrieval & Memory	Documents, question-answer pairs, long-context data, information retrieval
+Each category should have its own dataset registry, quality requirements and evaluation benchmarks.
+2. Security, sandboxing and RBAC
+This should follow the same security philosophy as the rest of MAA.
+- RBAC: Admin, Data Engineer, Reviewer, Researcher and Read-only roles.
+- Sandboxing: Every external dataset is untrusted until inspected.
+- Approval gates: No restricted or uncertain dataset enters an approved training collection.
+- Isolation: Dataset processing must not execute arbitrary downloaded scripts on the host.
+- Audit logs: Every approval, download, transformation and deletion must be recorded.
+- Access control: Training pipelines can only consume datasets approved for their intended purpose.
+3. Dataset lifecycle
+Every dataset should follow a controlled lifecycle:
+1. DISCOVERED
+   
+   Dataset identified from an external source.
+2. METADATA_CHECKED
+   
+   Source, licence, format and provenance inspected.
+3. QUARANTINED
+   
+   Downloaded into an isolated storage area.
+4. SECURITY_VALIDATED
+   
+   Files and archives inspected; unsafe content isolated.
+5. QUALITY_EVALUATED
+   
+   Relevance, quality, duplicates and suitability scored.
+6. REVIEW_APPROVED
+   
+   Human approval and applicable usage permissions verified.
+7. TRANSFORMED
+   
+   Normalised into MAA's standard data format.
+8. TRAINING_READY
+   
+   Versioned, classified and available to authorised training pipelines.
+
+A dataset may also be rejected, blocked, suspended or sent back for review at any stage.
+4. Technical requirements
+The engine should support:
+- Python-based modular architecture.
+- Asynchronous and parallel downloads.
+- Streaming and resumable downloads.
+- Large-file and multi-terabyte dataset support.
+- Multiple storage backends: local, S3 and other compatible object storage.
+- JSONL, JSON, CSV, Parquet, ZIP, TAR and other common formats.
+- Checksums and integrity verification.
+- Dataset manifests and version control.
+- Configurable CPU, RAM, disk and bandwidth limits.
+- Automated tests and failure recovery.
+5. Most important: Data intelligence
+I would add one capability beyond ordinary dataset management: Dataset Intelligence and Selection.
+
+It should answer:
+- Which model needs more training data?
+- Which capability is underrepresented?
+- Are we collecting too much easy data?
+- Is the dataset diverse enough?
+- Are datasets overlapping?
+- Does this dataset improve reasoning, accuracy or coding performance?
+- Which datasets should be prioritised for the next training cycle?
+This makes the acquisition engine an active part of MAA's model improvement process rather than a one-time downloader.
+
+My architectural recommendation: Build this as an independent, secure MAA subsystem with its own database, storage, RBAC, audit logs, APIs and worker processes. The training pipeline should consume only its approved, versioned outputs.
+
+The most important principle: MAA should know not only what data it has downloaded, but where it came from, whether it can legally use it, how trustworthy it is, what it teaches, and how it affects model performance."

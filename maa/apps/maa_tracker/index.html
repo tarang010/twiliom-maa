@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAA Project Tracker</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 15px system-ui, sans-serif; max-width: 780px; margin: auto; padding: 16px; }
+  ul { list-style: none; padding-left: 24px; margin: 4px 0; }
+  li { margin: 3px 0; }
+  .row { display: flex; align-items: flex-start; gap: 8px; }
+  .group > .row { font-weight: 700; }
+  .hint { color: #8886; font-size: 0.82em; font-weight: 400; }
+  progress { width: 100%; height: 10px; }
+  #summary { margin: 10px 0 20px; }
+  footer { margin-top: 24px; color: #8886; font-size: 0.85em; }
+</style>
+<h1>MAA Project Tracker</h1>
+<div id="summary">connecting...</div>
+<div id="tree"></div>
+<footer>
+  Checking every sub-item under a checkpoint automatically checks the checkpoint.
+  Group checkboxes are read-only; check their children instead.
+  Data-collection items show how many files are currently in the matching
+  <code>Model_Wise_data/&lt;family&gt;/</code> folder, as a hint only &mdash;
+  checking the box is still a manual decision.
+</footer>
+<script>
+const $ = id => document.getElementById(id);
+const token = location.hash.slice(1);
+
+async function api(path, body) {
+  const res = await fetch(path, {
+    method: body ? "POST" : "GET",
+    headers: { "X-MAA-Token": token },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error);
+  return data;
+}
+
+function renderNode(node, dataFiles) {
+  const li = document.createElement("li");
+  const row = document.createElement("div");
+  row.className = "row";
+  const box = document.createElement("input");
+  box.type = "checkbox";
+  box.checked = node.effective_done;
+
+  if (node.children) {
+    box.disabled = true;
+    li.className = "group";
+  } else {
+    box.onchange = () => api("/api/toggle", { id: node.id }).then(renderAll).catch(e => {
+      alert(e.message);
+      box.checked = !box.checked;
+    });
+  }
+
+  const label = document.createElement("span");
+  label.textContent = node.title;
+  row.append(box, label);
+
+  if (dataFiles && node.id.startsWith("data_")) {
+    const famId = node.id.slice("data_".length);
+    if (famId in dataFiles) {
+      const hint = document.createElement("span");
+      hint.className = "hint";
+      hint.textContent = `(${dataFiles[famId]} file(s) in Model_Wise_data/${famId})`;
+      row.append(hint);
+    }
+  }
+
+  li.append(row);
+  if (node.children) {
+    const ul = document.createElement("ul");
+    node.children.forEach(c => ul.append(renderNode(c, dataFiles)));
+    li.append(ul);
+  }
+  return li;
+}
+
+async function renderAll() {
+  try {
+    const state = await api("/api/state");
+    $("summary").innerHTML =
+      `${state.counts.done} / ${state.counts.total} items complete<br>` +
+      `<progress value="${state.counts.done}" max="${state.counts.total || 1}"></progress>`;
+    const ul = document.createElement("ul");
+    state.tree.forEach(n => ul.append(renderNode(n, state.data_files)));
+    $("tree").replaceChildren(ul);
+  } catch (e) {
+    $("summary").textContent = "Cannot reach the tracker: " + e.message;
+  }
+}
+
+renderAll();
+setInterval(renderAll, 5000);
+</script>
+</html>

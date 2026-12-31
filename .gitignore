@@ -1,0 +1,9 @@
+local_state/
+workspaces/
+artifacts/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+*.db
