@@ -1,0 +1,9 @@
+{
+  "coder": [
+    {"action": "file.read", "under": "workspaces/{task_id}"},
+    {"action": "file.write", "under": "workspaces/{task_id}"}
+  ],
+  "auditor": [
+    {"action": "file.read", "under": "artifacts"}
+  ]
+}
