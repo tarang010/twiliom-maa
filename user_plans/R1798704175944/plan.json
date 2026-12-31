@@ -1,0 +1,24 @@
+{
+  "tasks": [
+    {
+      "id": "add",
+      "goal": "write add(a, b)",
+      "agent": "TWA_BUILD",
+      "depends_on": [],
+      "acceptance": [
+        "acceptance_add.py"
+      ]
+    },
+    {
+      "id": "docs",
+      "goal": "document the functions",
+      "agent": "TWA_DOCS",
+      "depends_on": [
+        "add"
+      ],
+      "acceptance": [
+        "acceptance_docs.py"
+      ]
+    }
+  ]
+}
